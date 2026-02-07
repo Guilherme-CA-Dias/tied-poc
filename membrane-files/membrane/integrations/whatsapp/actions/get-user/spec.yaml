@@ -1,0 +1,57 @@
+id: 688773ba28f0e8eb060cb60b
+name: Get User
+uuid: b27ce6ad-c479-4af2-8cc2-84f5e842a5c0
+key: get-user
+state: READY
+errors: []
+revision: 2487c27e-b157-4d14-b7c9-2e4b5a7c2bb8
+createdAt: '2025-07-28T12:57:31.140Z'
+updatedAt: '2025-08-13T19:35:28.673Z'
+isDeactivated: false
+integrationId: 6881441c8bc4980214fdb45b
+parentId: 688773a10fd23b4596ee34d3
+type: api-request-to-external-app
+config:
+  request:
+    path: '?fields=id,display_phone_number,verified_name'
+    method: get
+outputMapping:
+  userId:
+    $var: $.output.data.display_phone_number
+  platform: Whatsapp
+isCustomized: true
+isPublic: false
+integration:
+  id: 6881441c8bc4980214fdb45b
+  name: Whatsapp
+  uuid: 4710a9d0-8b3d-402e-bf1a-25b852fe956f
+  key: whatsapp
+  state: READY
+  errors: []
+  createdAt: '2025-07-23T20:20:44.608Z'
+  updatedAt: '2025-07-23T20:20:44.948Z'
+  isDeactivated: false
+  logoUri: https://static.integration.app/connectors/whatsapp/logohq.png
+  connectorId: 6466785c60f981f3ce69691e
+  connectorVersion: 1.0.3
+  oAuthCallbackUri: https://api.integration.app/oauth-callback
+  hasMissingParameters: false
+  hasDocumentation: true
+  hasOperations: true
+  operationsCount: 55
+  hasData: true
+  dataCollectionsCount: 1
+  hasEvents: true
+  eventsCount: 1
+  hasGlobalWebhooks: true
+  hasUdm: true
+  appUuid: f47522b5-96db-474f-bd64-eb63f1de49d3
+  authType: client-credentials
+dependencies:
+  - id: 688773a10fd23b4596ee34d3
+    type: action
+    dependencyType: PARENT
+  - id: 6881441c8bc4980214fdb45b
+    type: integration
+    dependencyType: PARENT
+integrationKey: whatsapp

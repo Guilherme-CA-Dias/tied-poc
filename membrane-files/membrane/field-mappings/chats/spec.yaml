@@ -1,0 +1,14 @@
+id: 688144d433816c4cd08e963e
+name: Chats
+uuid: 83b345c3-0d49-48ba-ab2d-4a3efe00526e
+key: chats
+state: READY
+errors: []
+revision: 2b010add-67e9-4909-82ae-691573a6fae0
+createdAt: '2025-07-23T20:23:48.820Z'
+updatedAt: '2025-07-23T20:36:00.352Z'
+isDeactivated: false
+isUniversal: true
+dataSourceKey: chats
+direction: both
+isCustomized: true

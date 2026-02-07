@@ -1,0 +1,29 @@
+id: 68814411f2eacefeb83c3b64
+name: Get Messages
+uuid: 96d2c9c6-fdbd-4eb0-9b78-db1511680636
+key: get-messages
+state: READY
+errors: []
+revision: 8766dc45-9802-4848-9353-698c44174a57
+createdAt: '2025-07-23T20:20:33.380Z'
+updatedAt: '2025-07-23T20:39:22.859Z'
+isDeactivated: false
+isUniversal: true
+inputSchema:
+  type: object
+  properties:
+    cursor:
+      type: string
+    channelId:
+      type: string
+type: list-data-records
+config:
+  dataSource:
+    udm: messages
+  cursor:
+    $var: $.input.cursor
+  fieldMapping:
+    key: messages
+    includeRawFields: true
+isCustomized: true
+isPublic: false

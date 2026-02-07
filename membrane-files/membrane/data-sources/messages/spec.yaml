@@ -1,0 +1,13 @@
+id: 68814411f2eacefeb83c3b20
+name: Messages
+uuid: 346e5ff8-b21a-4016-968e-528feec99459
+key: messages
+state: READY
+errors: []
+revision: 567e3334-9b28-4b68-942b-65bfe9e37d9e
+createdAt: '2025-07-23T20:20:33.085Z'
+updatedAt: '2025-07-23T20:20:33.085Z'
+isDeactivated: false
+isUniversal: true
+udm: messages
+isCustomized: false

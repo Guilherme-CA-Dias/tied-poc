@@ -1,0 +1,572 @@
+id: 68814411f2eacefeb83c3c48
+name: Receive Message Events
+uuid: 2b9279b4-22b1-4813-a0d0-42e153531a88
+key: receive-message-events
+state: READY
+errors: []
+revision: e7ad4ee1-fb94-4e6f-87a3-05050478b09f
+createdAt: '2025-07-23T20:20:33.880Z'
+updatedAt: '2025-12-10T15:15:47.929Z'
+isDeactivated: false
+integrationId: 6881440ff2eacefeb83c3adf
+universalFlowId: 68814411f2eacefeb83c3b92
+nodes:
+  message-created-trigger:
+    type: data-record-created-trigger
+    name: Message Created Trigger
+    config:
+      dataSource:
+        key: messages
+      fieldMapping:
+        key: messages
+        includeRawFields: true
+    outputSchema:
+      type: object
+      properties:
+        type:
+          type: string
+        record:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+            uri:
+              type: string
+              format: url
+            createdTime:
+              type: string
+              format: datetime
+            updatedTime:
+              type: string
+              format: datetime
+            deletedTime:
+              type: string
+              format: datetime
+            createdById:
+              type: string
+            updatedById:
+              type: string
+            fields:
+              type: object
+              properties:
+                id:
+                  type: string
+                  title: Id
+                  description: Timestamp of the message.
+                  isImplied: true
+                content:
+                  type: string
+                  title: Content
+                  description: Content of the message.
+                  isImplied: true
+                ownerId:
+                  type: string
+                  title: Owner Id
+                  description: User ID who sent the message.
+                  isImplied: true
+                chatId:
+                  type: string
+                  title: Chat Id
+                  referenceCollection:
+                    key: channels
+                  isImplied: true
+                timestamp:
+                  type: string
+                  title: Timestamp
+                  description: Timestamp of the message.
+                  isImplied: true
+                ownerName:
+                  type: string
+                  title: Owner Name
+                  isImplied: true
+                platformName:
+                  type: string
+                  isImplied: true
+                  title: Platform Name
+                integrationId:
+                  type: string
+                  isImplied: true
+                  title: Integration Id
+              isImplied: true
+            rawFields:
+              type: object
+              properties:
+                type:
+                  type: string
+                  description: Type of the message.
+                user:
+                  type: string
+                  description: User ID who sent the message.
+                text:
+                  type: string
+                  description: Content of the message.
+                ts:
+                  type: string
+                  description: Timestamp of the message.
+                attachments:
+                  type: array
+                blocks:
+                  type: array
+                conversationId:
+                  type: string
+                  referenceCollection:
+                    key: channels
+                as_user:
+                  type: boolean
+                  description: Whether the message was sent as the user.
+                  writeOnly: true
+                icon_emoji:
+                  type: string
+                  writeOnly: true
+                icon_url:
+                  type: string
+                  description: URL to an image to use as the icon for this message.
+                  writeOnly: true
+                link_names:
+                  type: boolean
+                  description: >-
+                    Find and link user groups. No longer supports linking
+                    individual users.
+                  writeOnly: true
+                metadata:
+                  type: string
+                  description: >-
+                    JSON object with event_type and event_payload fields,
+                    presented as a URL-encoded string.
+                  writeOnly: true
+                parse:
+                  type: string
+                  description: Change how messages are treated.
+                  writeOnly: true
+                reply_broadcast:
+                  type: boolean
+                  description: >-
+                    Used in conjunction with thread_ts and indicates whether
+                    reply should be made visible to everyone in the channel or
+                    conversation. Defaults to false.
+                  writeOnly: true
+                service_team_id:
+                  type: string
+                  description: >-
+                    For a message posted in App Home, Team ID corresponding to
+                    the selected app installation.
+                  writeOnly: true
+                thread_ts:
+                  type: string
+                  description: >-
+                    Provide another message's ts value to make this message a
+                    reply. Avoid using a reply's ts value; use its parent
+                    instead.
+                  writeOnly: true
+                unfurl_links:
+                  type: boolean
+                  description: >-
+                    Pass true to enable unfurling of primarily text-based
+                    content.
+                  writeOnly: true
+                unfurl_media:
+                  type: boolean
+                  description: Pass false to disable unfurling of media content.
+                  writeOnly: true
+                username:
+                  type: string
+                  description: Set your bot's user name.
+                  writeOnly: true
+                files:
+                  readOnly: true
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      created:
+                        type: integer
+                      timestamp:
+                        type: integer
+                      name:
+                        type: string
+                      title:
+                        type: string
+                      mimetype:
+                        type: string
+                      filetype:
+                        type: string
+                      pretty_type:
+                        type: string
+                      user:
+                        type: string
+                      user_team:
+                        type: string
+                      editable:
+                        type: boolean
+                      size:
+                        type: integer
+                      mode:
+                        type: string
+                      is_external:
+                        type: boolean
+                      external_type:
+                        type: string
+                      is_public:
+                        type: boolean
+                      public_url_shared:
+                        type: boolean
+                      display_as_bot:
+                        type: boolean
+                      username:
+                        type: string
+                      url_private:
+                        type: string
+                      url_private_download:
+                        type: string
+                      permalink:
+                        type: string
+                      permalink_public:
+                        type: string
+                      edit_link:
+                        type: string
+                      preview:
+                        type: string
+                      preview_highlight:
+                        type: string
+                      lines:
+                        type: integer
+                      lines_more:
+                        type: integer
+                      preview_is_truncated:
+                        type: boolean
+                      is_starred:
+                        type: boolean
+                      skipped_shares:
+                        type: boolean
+                      has_rich_preview:
+                        type: boolean
+                      file_access:
+                        type: string
+              required:
+                - conversationId
+      title: Message Created Trigger
+    links:
+      - key: send-message-payload-to-my-app
+    dependencies: []
+  message-updated-trigger:
+    type: data-record-updated-trigger
+    name: Message Updated Trigger
+    config:
+      dataSource:
+        key: messages
+      fieldMapping: {}
+    outputSchema:
+      type: object
+      properties:
+        type:
+          type: string
+        record:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+            uri:
+              type: string
+              format: url
+            createdTime:
+              type: string
+              format: datetime
+            updatedTime:
+              type: string
+              format: datetime
+            deletedTime:
+              type: string
+              format: datetime
+            createdById:
+              type: string
+            updatedById:
+              type: string
+            fields:
+              type: object
+              properties:
+                type:
+                  type: string
+                  description: Type of the message.
+                user:
+                  type: string
+                  description: User ID who sent the message.
+                text:
+                  type: string
+                  description: Content of the message.
+                ts:
+                  type: string
+                  description: Timestamp of the message.
+                attachments:
+                  type: array
+                blocks:
+                  type: array
+                conversationId:
+                  type: string
+                  referenceCollection:
+                    key: channels
+                as_user:
+                  type: boolean
+                  description: Whether the message was sent as the user.
+                  writeOnly: true
+                icon_emoji:
+                  type: string
+                  writeOnly: true
+                icon_url:
+                  type: string
+                  description: URL to an image to use as the icon for this message.
+                  writeOnly: true
+                link_names:
+                  type: boolean
+                  description: >-
+                    Find and link user groups. No longer supports linking
+                    individual users.
+                  writeOnly: true
+                metadata:
+                  type: string
+                  description: >-
+                    JSON object with event_type and event_payload fields,
+                    presented as a URL-encoded string.
+                  writeOnly: true
+                parse:
+                  type: string
+                  description: Change how messages are treated.
+                  writeOnly: true
+                reply_broadcast:
+                  type: boolean
+                  description: >-
+                    Used in conjunction with thread_ts and indicates whether
+                    reply should be made visible to everyone in the channel or
+                    conversation. Defaults to false.
+                  writeOnly: true
+                service_team_id:
+                  type: string
+                  description: >-
+                    For a message posted in App Home, Team ID corresponding to
+                    the selected app installation.
+                  writeOnly: true
+                thread_ts:
+                  type: string
+                  description: >-
+                    Provide another message's ts value to make this message a
+                    reply. Avoid using a reply's ts value; use its parent
+                    instead.
+                  writeOnly: true
+                unfurl_links:
+                  type: boolean
+                  description: >-
+                    Pass true to enable unfurling of primarily text-based
+                    content.
+                  writeOnly: true
+                unfurl_media:
+                  type: boolean
+                  description: Pass false to disable unfurling of media content.
+                  writeOnly: true
+                username:
+                  type: string
+                  description: Set your bot's user name.
+                  writeOnly: true
+                files:
+                  readOnly: true
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      created:
+                        type: integer
+                      timestamp:
+                        type: integer
+                      name:
+                        type: string
+                      title:
+                        type: string
+                      mimetype:
+                        type: string
+                      filetype:
+                        type: string
+                      pretty_type:
+                        type: string
+                      user:
+                        type: string
+                      user_team:
+                        type: string
+                      editable:
+                        type: boolean
+                      size:
+                        type: integer
+                      mode:
+                        type: string
+                      is_external:
+                        type: boolean
+                      external_type:
+                        type: string
+                      is_public:
+                        type: boolean
+                      public_url_shared:
+                        type: boolean
+                      display_as_bot:
+                        type: boolean
+                      username:
+                        type: string
+                      url_private:
+                        type: string
+                      url_private_download:
+                        type: string
+                      permalink:
+                        type: string
+                      permalink_public:
+                        type: string
+                      edit_link:
+                        type: string
+                      preview:
+                        type: string
+                      preview_highlight:
+                        type: string
+                      lines:
+                        type: integer
+                      lines_more:
+                        type: integer
+                      preview_is_truncated:
+                        type: boolean
+                      is_starred:
+                        type: boolean
+                      skipped_shares:
+                        type: boolean
+                      has_rich_preview:
+                        type: boolean
+                      file_access:
+                        type: string
+              required:
+                - conversationId
+      title: Message Updated Trigger
+    links:
+      - key: send-message-payload-to-my-app
+    dependencies: []
+  message-deleted-trigger:
+    type: data-record-deleted-trigger
+    name: Message Deleted Trigger
+    config:
+      dataSource:
+        key: messages
+      fieldMapping: {}
+    outputSchema:
+      type: object
+      properties:
+        type:
+          type: string
+        record:
+          type: object
+          properties:
+            id:
+              type: string
+      title: Message Deleted Trigger
+    links:
+      - key: send-message-payload-to-my-app
+    dependencies: []
+  send-message-payload-to-my-app:
+    type: api-request-to-your-app
+    name: Send Message payload to my App
+    config:
+      request:
+        body:
+          externalMessageId:
+            $var: $.input.message-created-trigger.record.id
+          data:
+            $var: $.input.message-created-trigger.record.fields
+          customerId:
+            $var: $.user.internalId
+        uri: /api/messages/receive
+        method: POST
+    outputSchema:
+      type: object
+      properties:
+        response:
+          type: object
+          properties:
+            status:
+              type: integer
+            data: {}
+      title: Send Message payload to my App
+    links: []
+    dependencies: []
+  message:
+    type: connector-event-trigger
+    name: Message
+    config:
+      eventKey: message
+    outputSchema:
+      type: object
+      properties:
+        type:
+          type: string
+          const: message
+          description: The type of event (always message)
+        channel:
+          type: string
+          description: ID of the channel where the message was posted
+        user:
+          type: string
+          description: ID of the user who sent the message
+        text:
+          type: string
+          description: The message text
+        ts:
+          type: string
+          description: Timestamp of the message
+        thread_ts:
+          type: string
+          description: Timestamp of the parent message if this message is in a thread
+        team_id:
+          type: string
+          description: The Slack workspace ID where this event occurred
+        event_ts:
+          type: string
+          description: A timestamp of when this event was triggered
+      required:
+        - type
+        - channel
+        - user
+        - text
+        - ts
+        - team_id
+        - event_ts
+      title: Message
+    links:
+      - key: send-message-payload-to-my-app
+    dependencies: []
+autoCreateInstances: true
+isCustomized: true
+universalFlowRevision: 329dc30d-63b3-4161-9ce1-3111fde2bfc4
+integration:
+  id: 6881440ff2eacefeb83c3adf
+  name: Slack
+  uuid: dfa66b83-509e-44bd-a2bd-9db171dbfdf6
+  key: slack
+  state: READY
+  errors: []
+  createdAt: '2025-07-23T20:20:31.017Z'
+  updatedAt: '2025-09-01T19:01:29.076Z'
+  isDeactivated: false
+  logoUri: https://static.integration.app/connectors/slack/logo.png
+  connectorId: 643084d0986ed1caad854e41
+  connectorVersion: 1.3.1
+  oAuthCallbackUri: https://api.integration.app/oauth-callback
+  hasMissingParameters: false
+  hasDocumentation: true
+  hasOperations: true
+  operationsCount: 246
+  hasData: true
+  dataCollectionsCount: 3
+  hasEvents: true
+  eventsCount: 79
+  hasGlobalWebhooks: true
+  hasUdm: true
+  authType: oauth2
+integrationKey: slack

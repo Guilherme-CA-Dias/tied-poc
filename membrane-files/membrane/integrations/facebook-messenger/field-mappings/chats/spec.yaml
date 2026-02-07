@@ -1,0 +1,44 @@
+id: 68acc79387bc07a19146990b
+name: Chats
+uuid: 4122f128-9a3a-4474-bceb-eac9b8fe6120
+key: chats
+state: READY
+errors: []
+revision: 40ec41d3-563d-49d6-af48-28372ed5bb24
+createdAt: '2025-08-25T20:29:07.784Z'
+updatedAt: '2025-08-25T20:29:07.784Z'
+isDeactivated: false
+integrationId: 6896010055a57ed9b113282f
+universalFieldMappingId: 688144d433816c4cd08e963e
+dataSourceKey: chats
+direction: both
+isCustomized: false
+universalFieldMappingRevision: 2b010add-67e9-4909-82ae-691573a6fae0
+integration:
+  id: 6896010055a57ed9b113282f
+  name: Facebook Messenger
+  uuid: 91389725-5e3e-4a68-91ea-5f5cb3da4277
+  key: facebook-messenger
+  state: READY
+  errors: []
+  createdAt: '2025-08-08T13:52:00.654Z'
+  updatedAt: '2025-08-25T20:28:32.533Z'
+  isDeactivated: false
+  logoUri: >-
+    https://static.integration.app/connectors/facebook-messenger/asset-7ee28048-6ac8-4c68-b3d7-5686a014aac5.png
+  connectorId: 68790e093c393516b6806da5
+  connectorVersion: 1.0.0
+  oAuthCallbackUri: https://api.integration.app/oauth-callback
+  hasMissingParameters: false
+  hasDocumentation: true
+  hasOperations: true
+  operationsCount: 3
+  hasData: true
+  dataCollectionsCount: 2
+  hasEvents: true
+  eventsCount: 1
+  hasGlobalWebhooks: true
+  hasUdm: false
+  appUuid: 67561e97-c0e8-4dcd-9b03-53c93a066d3a
+  authType: oauth2
+integrationKey: facebook-messenger

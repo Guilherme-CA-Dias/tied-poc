@@ -1,0 +1,20 @@
+id: 688773a10fd23b4596ee34d3
+name: Get User
+uuid: e477a8c5-8e54-4ce8-b984-3359e82d7003
+key: get-user
+state: READY
+errors: []
+revision: d6342907-3a5b-4c5b-97db-b3f3c15a2289
+createdAt: '2025-07-28T12:57:05.192Z'
+updatedAt: '2025-07-28T12:57:05.192Z'
+isDeactivated: false
+isUniversal: true
+type: search-data-record
+config:
+  fieldMapping:
+    defaultUnifiedValue:
+      $var: $
+  dataSource:
+    udm: users
+isCustomized: false
+isPublic: false

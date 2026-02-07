@@ -1,0 +1,1181 @@
+id: 68814411f2eacefeb83c3c31
+name: Receive Message Events
+uuid: ad5a075c-24d5-49ab-9277-bab584f67bb4
+key: receive-message-events
+state: READY
+errors: []
+revision: 934b4b22-e673-4335-a75b-6347d490477b
+createdAt: '2025-07-23T20:20:33.869Z'
+updatedAt: '2025-12-10T15:15:49.343Z'
+isDeactivated: false
+integrationId: 6881440ff2eacefeb83c3ae1
+universalFlowId: 68814411f2eacefeb83c3b92
+nodes:
+  message-created-trigger:
+    type: data-record-created-trigger
+    name: Message Created Trigger
+    config:
+      dataSource:
+        key: messages
+      fieldMapping: {}
+    outputSchema:
+      type: object
+      properties:
+        type:
+          type: string
+        record:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+            uri:
+              type: string
+              format: url
+            createdTime:
+              type: string
+              format: datetime
+            updatedTime:
+              type: string
+              format: datetime
+            deletedTime:
+              type: string
+              format: datetime
+            createdById:
+              type: string
+            updatedById:
+              type: string
+            fields:
+              type: object
+              properties:
+                id:
+                  type: string
+                  description: >-
+                    Read-only. Unique ID of the message. IDs are unique within a
+                    chat/channel/reply-to-message, but might be duplicated in
+                    other chats/channels/reply-to-messages.
+                  readOnly: true
+                summary:
+                  type: string
+                  description: >-
+                    Summary text of the chat message that could be used for push
+                    notifications and summary views or fall back views. Only
+                    applies to channel chat messages, not chat messages in a
+                    chat.
+                attachments:
+                  type: array
+                  description: >-
+                    References to attached objects like files, tabs, meetings
+                    etc.
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      contentType:
+                        type: string
+                      contentUrl:
+                        type: string
+                      content:
+                        type: string
+                      name:
+                        type: string
+                      thumbnailUrl:
+                        type: string
+                      teamsAppId:
+                        type: string
+                body:
+                  type: object
+                  description: >-
+                    Plaintext/HTML representation of the content of the chat
+                    message. Representation is specified by the contentType
+                    inside the body. The content is always in HTML if the chat
+                    message contains a chatMessageMention.
+                  properties:
+                    contentType:
+                      type: string
+                      enum:
+                        - text
+                        - html
+                    content:
+                      type: string
+                chatId:
+                  type: string
+                  description: >-
+                    If the message was sent in a chat, represents the identity
+                    of the chat.
+                  referenceCollection:
+                    key: chats
+                channelIdentity:
+                  type: object
+                  description: >-
+                    If the message was sent in a channel, represents identity of
+                    the channel.
+                  properties:
+                    teamId:
+                      type: string
+                    channelId:
+                      type: string
+                createdDateTime:
+                  type: string
+                  format: date-time
+                  description: Timestamp of when the chat message was created.
+                deletedDateTime:
+                  type: string
+                  format: date-time
+                  description: >-
+                    Read only. Timestamp at which the chat message was deleted,
+                    or null if not deleted.
+                etag:
+                  type: string
+                  description: Read-only. Version number of the chat message.
+                  readOnly: true
+                eventDetail:
+                  type: object
+                  description: >-
+                    Read-only. If present, represents details of an event that
+                    happened in a chat, a channel, or a team, for example,
+                    adding new members. For event messages, the messageType
+                    property will be set to systemEventMessage.
+                from:
+                  type: object
+                  description: >-
+                    Details of the sender of the chat message. Can only be set
+                    during migration.
+                  properties:
+                    application:
+                      type: string
+                    device:
+                      type: string
+                    user:
+                      type: object
+                      properties:
+                        '@odata.type':
+                          type: string
+                        id:
+                          type: string
+                        displayName:
+                          type: string
+                        userIdentityType:
+                          type: string
+                        tenantId:
+                          type: string
+                importance:
+                  type: string
+                  description: >-
+                    The importance of the chat message. The possible values are:
+                    normal, high, urgent.
+                  enum:
+                    - normal
+                    - high
+                    - urgent
+                lastModifiedDateTime:
+                  type: string
+                  format: date-time
+                  description: >-
+                    Read only. Timestamp when the chat message is created
+                    (initial setting) or modified, including when a reaction is
+                    added or removed.
+                  readOnly: true
+                lastEditedDateTime:
+                  type: string
+                  format: date-time
+                  description: >-
+                    Read only. Timestamp when edits to the chat message were
+                    made. Triggers an 'Edited' flag in the Teams UI. If no edits
+                    are made the value is null.
+                  readOnly: true
+                locale:
+                  type: string
+                  description: >-
+                    Locale of the chat message set by the client. Always set to
+                    en-us.
+                  enum:
+                    - en-us
+                mentions:
+                  type: array
+                  description: >-
+                    List of entities mentioned in the chat message. Supported
+                    entities are: user, bot, team, and channel.
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      mentionText:
+                        type: string
+                      mentioned:
+                        type: object
+                        properties:
+                          application: {}
+                          device: {}
+                          conversation: {}
+                          tag: {}
+                          user:
+                            type: object
+                            properties:
+                              '@odata.type':
+                                type: string
+                              id:
+                                type: string
+                              displayName:
+                                type: string
+                              userIdentityType:
+                                type: string
+                messageHistory:
+                  type: array
+                  items:
+                    type: object
+                  description: >-
+                    List of activity history of a message item, including
+                    modification time and actions, such as reactionAdded,
+                    reactionRemoved, or reaction changes, on the message.
+                  readOnly: true
+                messageType:
+                  type: string
+                  description: >-
+                    The type of chat message. The possible values are: message,
+                    chatEvent, typing, unknownFutureValue, systemEventMessage.
+                    Note that you must use the Prefer:
+                    include-unknown-enum-members request header to get the
+                    following value in this evolvable enum: systemEventMessage.
+                  enum:
+                    - message
+                    - chatEvent
+                    - typing
+                    - unknownFutureValue
+                    - systemEventMessage
+                policyViolation:
+                  type: object
+                  description: >-
+                    Defines the properties of a policy violation set by a data
+                    loss prevention (DLP) application.
+                reactions:
+                  type: array
+                  description: Reactions for this chat message (for example, Like).
+                  items:
+                    type: object
+                    properties:
+                      reactionType:
+                        type: string
+                      createdDateTime:
+                        type: string
+                      user:
+                        type: object
+                        properties:
+                          application: {}
+                          device: {}
+                          user:
+                            type: object
+                            properties:
+                              '@odata.type':
+                                type: string
+                              id:
+                                type: string
+                              displayName: {}
+                              userIdentityType:
+                                type: string
+                replyToId:
+                  type: string
+                  description: >-
+                    Read-only. ID of the parent chat message or root chat
+                    message of the thread. (Only applies to chat messages in
+                    channels, not chats.)
+                  readOnly: true
+                subject:
+                  type: string
+                  description: The subject of the chat message, in plaintext.
+                webUrl:
+                  type: string
+                  description: Read-only. Link to the message in Microsoft Teams.
+                  readOnly: true
+                replies@odata.context:
+                  type: string
+                  readOnly: true
+                replies@odata.count:
+                  type: integer
+                  readOnly: true
+                replies:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      replyToId:
+                        type: string
+                      etag:
+                        type: string
+                      messageType:
+                        type: string
+                      createdDateTime:
+                        type: string
+                      lastModifiedDateTime:
+                        type: string
+                      lastEditedDateTime: {}
+                      deletedDateTime: {}
+                      subject:
+                        type: string
+                      summary: {}
+                      chatId: {}
+                      importance:
+                        type: string
+                      locale:
+                        type: string
+                      webUrl:
+                        type: string
+                      policyViolation: {}
+                      eventDetail: {}
+                      from:
+                        type: object
+                        properties:
+                          application: {}
+                          device: {}
+                          user:
+                            type: object
+                            properties:
+                              '@odata.type':
+                                type: string
+                              id:
+                                type: string
+                              displayName:
+                                type: string
+                              userIdentityType:
+                                type: string
+                              tenantId:
+                                type: string
+                      body:
+                        type: object
+                        properties:
+                          contentType:
+                            type: string
+                          content:
+                            type: string
+                      channelIdentity:
+                        type: object
+                        properties:
+                          teamId:
+                            type: string
+                          channelId:
+                            type: string
+                      attachments:
+                        type: array
+                      mentions:
+                        type: array
+                      reactions:
+                        type: array
+      title: Message Created Trigger
+    links:
+      - key: get-all-message-fields-by-id
+    dependencies: []
+  message-updated-trigger:
+    type: data-record-updated-trigger
+    name: Message Updated Trigger
+    config:
+      dataSource:
+        key: messages
+      fieldMapping: {}
+    outputSchema:
+      type: object
+      properties:
+        type:
+          type: string
+        record:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+            uri:
+              type: string
+              format: url
+            createdTime:
+              type: string
+              format: datetime
+            updatedTime:
+              type: string
+              format: datetime
+            deletedTime:
+              type: string
+              format: datetime
+            createdById:
+              type: string
+            updatedById:
+              type: string
+            fields:
+              type: object
+              properties:
+                id:
+                  type: string
+                  description: >-
+                    Read-only. Unique ID of the message. IDs are unique within a
+                    chat/channel/reply-to-message, but might be duplicated in
+                    other chats/channels/reply-to-messages.
+                  readOnly: true
+                summary:
+                  type: string
+                  description: >-
+                    Summary text of the chat message that could be used for push
+                    notifications and summary views or fall back views. Only
+                    applies to channel chat messages, not chat messages in a
+                    chat.
+                attachments:
+                  type: array
+                  description: >-
+                    References to attached objects like files, tabs, meetings
+                    etc.
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      contentType:
+                        type: string
+                      contentUrl:
+                        type: string
+                      content:
+                        type: string
+                      name:
+                        type: string
+                      thumbnailUrl:
+                        type: string
+                      teamsAppId:
+                        type: string
+                body:
+                  type: object
+                  description: >-
+                    Plaintext/HTML representation of the content of the chat
+                    message. Representation is specified by the contentType
+                    inside the body. The content is always in HTML if the chat
+                    message contains a chatMessageMention.
+                  properties:
+                    contentType:
+                      type: string
+                      enum:
+                        - text
+                        - html
+                    content:
+                      type: string
+                chatId:
+                  type: string
+                  description: >-
+                    If the message was sent in a chat, represents the identity
+                    of the chat.
+                  referenceCollection:
+                    key: chats
+                channelIdentity:
+                  type: object
+                  description: >-
+                    If the message was sent in a channel, represents identity of
+                    the channel.
+                  properties:
+                    teamId:
+                      type: string
+                    channelId:
+                      type: string
+                createdDateTime:
+                  type: string
+                  format: date-time
+                  description: Timestamp of when the chat message was created.
+                deletedDateTime:
+                  type: string
+                  format: date-time
+                  description: >-
+                    Read only. Timestamp at which the chat message was deleted,
+                    or null if not deleted.
+                etag:
+                  type: string
+                  description: Read-only. Version number of the chat message.
+                  readOnly: true
+                eventDetail:
+                  type: object
+                  description: >-
+                    Read-only. If present, represents details of an event that
+                    happened in a chat, a channel, or a team, for example,
+                    adding new members. For event messages, the messageType
+                    property will be set to systemEventMessage.
+                from:
+                  type: object
+                  description: >-
+                    Details of the sender of the chat message. Can only be set
+                    during migration.
+                  properties:
+                    application:
+                      type: string
+                    device:
+                      type: string
+                    user:
+                      type: object
+                      properties:
+                        '@odata.type':
+                          type: string
+                        id:
+                          type: string
+                        displayName:
+                          type: string
+                        userIdentityType:
+                          type: string
+                        tenantId:
+                          type: string
+                importance:
+                  type: string
+                  description: >-
+                    The importance of the chat message. The possible values are:
+                    normal, high, urgent.
+                  enum:
+                    - normal
+                    - high
+                    - urgent
+                lastModifiedDateTime:
+                  type: string
+                  format: date-time
+                  description: >-
+                    Read only. Timestamp when the chat message is created
+                    (initial setting) or modified, including when a reaction is
+                    added or removed.
+                  readOnly: true
+                lastEditedDateTime:
+                  type: string
+                  format: date-time
+                  description: >-
+                    Read only. Timestamp when edits to the chat message were
+                    made. Triggers an 'Edited' flag in the Teams UI. If no edits
+                    are made the value is null.
+                  readOnly: true
+                locale:
+                  type: string
+                  description: >-
+                    Locale of the chat message set by the client. Always set to
+                    en-us.
+                  enum:
+                    - en-us
+                mentions:
+                  type: array
+                  description: >-
+                    List of entities mentioned in the chat message. Supported
+                    entities are: user, bot, team, and channel.
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      mentionText:
+                        type: string
+                      mentioned:
+                        type: object
+                        properties:
+                          application: {}
+                          device: {}
+                          conversation: {}
+                          tag: {}
+                          user:
+                            type: object
+                            properties:
+                              '@odata.type':
+                                type: string
+                              id:
+                                type: string
+                              displayName:
+                                type: string
+                              userIdentityType:
+                                type: string
+                messageHistory:
+                  type: array
+                  items:
+                    type: object
+                  description: >-
+                    List of activity history of a message item, including
+                    modification time and actions, such as reactionAdded,
+                    reactionRemoved, or reaction changes, on the message.
+                  readOnly: true
+                messageType:
+                  type: string
+                  description: >-
+                    The type of chat message. The possible values are: message,
+                    chatEvent, typing, unknownFutureValue, systemEventMessage.
+                    Note that you must use the Prefer:
+                    include-unknown-enum-members request header to get the
+                    following value in this evolvable enum: systemEventMessage.
+                  enum:
+                    - message
+                    - chatEvent
+                    - typing
+                    - unknownFutureValue
+                    - systemEventMessage
+                policyViolation:
+                  type: object
+                  description: >-
+                    Defines the properties of a policy violation set by a data
+                    loss prevention (DLP) application.
+                reactions:
+                  type: array
+                  description: Reactions for this chat message (for example, Like).
+                  items:
+                    type: object
+                    properties:
+                      reactionType:
+                        type: string
+                      createdDateTime:
+                        type: string
+                      user:
+                        type: object
+                        properties:
+                          application: {}
+                          device: {}
+                          user:
+                            type: object
+                            properties:
+                              '@odata.type':
+                                type: string
+                              id:
+                                type: string
+                              displayName: {}
+                              userIdentityType:
+                                type: string
+                replyToId:
+                  type: string
+                  description: >-
+                    Read-only. ID of the parent chat message or root chat
+                    message of the thread. (Only applies to chat messages in
+                    channels, not chats.)
+                  readOnly: true
+                subject:
+                  type: string
+                  description: The subject of the chat message, in plaintext.
+                webUrl:
+                  type: string
+                  description: Read-only. Link to the message in Microsoft Teams.
+                  readOnly: true
+                replies@odata.context:
+                  type: string
+                  readOnly: true
+                replies@odata.count:
+                  type: integer
+                  readOnly: true
+                replies:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      replyToId:
+                        type: string
+                      etag:
+                        type: string
+                      messageType:
+                        type: string
+                      createdDateTime:
+                        type: string
+                      lastModifiedDateTime:
+                        type: string
+                      lastEditedDateTime: {}
+                      deletedDateTime: {}
+                      subject:
+                        type: string
+                      summary: {}
+                      chatId: {}
+                      importance:
+                        type: string
+                      locale:
+                        type: string
+                      webUrl:
+                        type: string
+                      policyViolation: {}
+                      eventDetail: {}
+                      from:
+                        type: object
+                        properties:
+                          application: {}
+                          device: {}
+                          user:
+                            type: object
+                            properties:
+                              '@odata.type':
+                                type: string
+                              id:
+                                type: string
+                              displayName:
+                                type: string
+                              userIdentityType:
+                                type: string
+                              tenantId:
+                                type: string
+                      body:
+                        type: object
+                        properties:
+                          contentType:
+                            type: string
+                          content:
+                            type: string
+                      channelIdentity:
+                        type: object
+                        properties:
+                          teamId:
+                            type: string
+                          channelId:
+                            type: string
+                      attachments:
+                        type: array
+                      mentions:
+                        type: array
+                      reactions:
+                        type: array
+      title: Message Updated Trigger
+    links:
+      - key: get-all-message-fields-by-id
+    dependencies: []
+  get-all-message-fields-by-id:
+    type: find-data-record-by-id
+    name: Get all Message fields by Id
+    config:
+      dataSource:
+        key: messages
+      fieldMapping:
+        key: messages
+        includeRawFields: true
+      id:
+        $var: $.input.message-created-trigger.record.id
+    outputSchema:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        uri:
+          type: string
+          format: url
+        createdTime:
+          type: string
+          format: datetime
+        updatedTime:
+          type: string
+          format: datetime
+        deletedTime:
+          type: string
+          format: datetime
+        createdById:
+          type: string
+        updatedById:
+          type: string
+        fields:
+          type: object
+          properties:
+            id:
+              type: string
+              title: Id
+            content:
+              type: string
+              title: Content
+            ownerId:
+              type: string
+              title: Owner Id
+            chatId:
+              type: string
+              title: Chat Id
+            timestamp:
+              type: string
+              title: Timestamp
+            ownerName:
+              type: string
+              title: Owner Name
+        rawFields:
+          type: object
+          properties:
+            id:
+              type: string
+              description: >-
+                Read-only. Unique ID of the message. IDs are unique within a
+                chat/channel/reply-to-message, but might be duplicated in other
+                chats/channels/reply-to-messages.
+              readOnly: true
+            summary:
+              type: string
+              description: >-
+                Summary text of the chat message that could be used for push
+                notifications and summary views or fall back views. Only applies
+                to channel chat messages, not chat messages in a chat.
+            attachments:
+              type: array
+              description: References to attached objects like files, tabs, meetings etc.
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  contentType:
+                    type: string
+                  contentUrl:
+                    type: string
+                  content:
+                    type: string
+                  name:
+                    type: string
+                  thumbnailUrl:
+                    type: string
+                  teamsAppId:
+                    type: string
+            body:
+              type: object
+              description: >-
+                Plaintext/HTML representation of the content of the chat
+                message. Representation is specified by the contentType inside
+                the body. The content is always in HTML if the chat message
+                contains a chatMessageMention.
+              properties:
+                contentType:
+                  type: string
+                  enum:
+                    - text
+                    - html
+                content:
+                  type: string
+            chatId:
+              type: string
+              description: >-
+                If the message was sent in a chat, represents the identity of
+                the chat.
+              referenceCollection:
+                key: chats
+            channelIdentity:
+              type: object
+              description: >-
+                If the message was sent in a channel, represents identity of the
+                channel.
+              properties:
+                teamId:
+                  type: string
+                channelId:
+                  type: string
+            createdDateTime:
+              type: string
+              format: date-time
+              description: Timestamp of when the chat message was created.
+            deletedDateTime:
+              type: string
+              format: date-time
+              description: >-
+                Read only. Timestamp at which the chat message was deleted, or
+                null if not deleted.
+            etag:
+              type: string
+              description: Read-only. Version number of the chat message.
+              readOnly: true
+            eventDetail:
+              type: object
+              description: >-
+                Read-only. If present, represents details of an event that
+                happened in a chat, a channel, or a team, for example, adding
+                new members. For event messages, the messageType property will
+                be set to systemEventMessage.
+            from:
+              type: object
+              description: >-
+                Details of the sender of the chat message. Can only be set
+                during migration.
+              properties:
+                application:
+                  type: string
+                device:
+                  type: string
+                user:
+                  type: object
+                  properties:
+                    '@odata.type':
+                      type: string
+                    id:
+                      type: string
+                    displayName:
+                      type: string
+                    userIdentityType:
+                      type: string
+                    tenantId:
+                      type: string
+            importance:
+              type: string
+              description: >-
+                The importance of the chat message. The possible values are:
+                normal, high, urgent.
+              enum:
+                - normal
+                - high
+                - urgent
+            lastModifiedDateTime:
+              type: string
+              format: date-time
+              description: >-
+                Read only. Timestamp when the chat message is created (initial
+                setting) or modified, including when a reaction is added or
+                removed.
+              readOnly: true
+            lastEditedDateTime:
+              type: string
+              format: date-time
+              description: >-
+                Read only. Timestamp when edits to the chat message were made.
+                Triggers an 'Edited' flag in the Teams UI. If no edits are made
+                the value is null.
+              readOnly: true
+            locale:
+              type: string
+              description: >-
+                Locale of the chat message set by the client. Always set to
+                en-us.
+              enum:
+                - en-us
+            mentions:
+              type: array
+              description: >-
+                List of entities mentioned in the chat message. Supported
+                entities are: user, bot, team, and channel.
+              items:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  mentionText:
+                    type: string
+                  mentioned:
+                    type: object
+                    properties:
+                      application: {}
+                      device: {}
+                      conversation: {}
+                      tag: {}
+                      user:
+                        type: object
+                        properties:
+                          '@odata.type':
+                            type: string
+                          id:
+                            type: string
+                          displayName:
+                            type: string
+                          userIdentityType:
+                            type: string
+            messageHistory:
+              type: array
+              items:
+                type: object
+              description: >-
+                List of activity history of a message item, including
+                modification time and actions, such as reactionAdded,
+                reactionRemoved, or reaction changes, on the message.
+              readOnly: true
+            messageType:
+              type: string
+              description: >-
+                The type of chat message. The possible values are: message,
+                chatEvent, typing, unknownFutureValue, systemEventMessage. Note
+                that you must use the Prefer: include-unknown-enum-members
+                request header to get the following value in this evolvable
+                enum: systemEventMessage.
+              enum:
+                - message
+                - chatEvent
+                - typing
+                - unknownFutureValue
+                - systemEventMessage
+            policyViolation:
+              type: object
+              description: >-
+                Defines the properties of a policy violation set by a data loss
+                prevention (DLP) application.
+            reactions:
+              type: array
+              description: Reactions for this chat message (for example, Like).
+              items:
+                type: object
+                properties:
+                  reactionType:
+                    type: string
+                  createdDateTime:
+                    type: string
+                  user:
+                    type: object
+                    properties:
+                      application: {}
+                      device: {}
+                      user:
+                        type: object
+                        properties:
+                          '@odata.type':
+                            type: string
+                          id:
+                            type: string
+                          displayName: {}
+                          userIdentityType:
+                            type: string
+            replyToId:
+              type: string
+              description: >-
+                Read-only. ID of the parent chat message or root chat message of
+                the thread. (Only applies to chat messages in channels, not
+                chats.)
+              readOnly: true
+            subject:
+              type: string
+              description: The subject of the chat message, in plaintext.
+            webUrl:
+              type: string
+              description: Read-only. Link to the message in Microsoft Teams.
+              readOnly: true
+            replies@odata.context:
+              type: string
+              readOnly: true
+            replies@odata.count:
+              type: integer
+              readOnly: true
+            replies:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  replyToId:
+                    type: string
+                  etag:
+                    type: string
+                  messageType:
+                    type: string
+                  createdDateTime:
+                    type: string
+                  lastModifiedDateTime:
+                    type: string
+                  lastEditedDateTime: {}
+                  deletedDateTime: {}
+                  subject:
+                    type: string
+                  summary: {}
+                  chatId: {}
+                  importance:
+                    type: string
+                  locale:
+                    type: string
+                  webUrl:
+                    type: string
+                  policyViolation: {}
+                  eventDetail: {}
+                  from:
+                    type: object
+                    properties:
+                      application: {}
+                      device: {}
+                      user:
+                        type: object
+                        properties:
+                          '@odata.type':
+                            type: string
+                          id:
+                            type: string
+                          displayName:
+                            type: string
+                          userIdentityType:
+                            type: string
+                          tenantId:
+                            type: string
+                  body:
+                    type: object
+                    properties:
+                      contentType:
+                        type: string
+                      content:
+                        type: string
+                  channelIdentity:
+                    type: object
+                    properties:
+                      teamId:
+                        type: string
+                      channelId:
+                        type: string
+                  attachments:
+                    type: array
+                  mentions:
+                    type: array
+                  reactions:
+                    type: array
+      title: Get all Message fields by Id
+    links:
+      - key: send-message-payload-to-my-app
+    dependencies: []
+  message-deleted-trigger:
+    type: data-record-deleted-trigger
+    name: Message Deleted Trigger
+    config:
+      dataSource:
+        key: messages
+      fieldMapping: {}
+    outputSchema:
+      type: object
+      properties:
+        type:
+          type: string
+        record:
+          type: object
+          properties:
+            id:
+              type: string
+      title: Message Deleted Trigger
+    links:
+      - key: send-message-payload-to-my-app
+    dependencies: []
+  send-message-payload-to-my-app:
+    type: api-request-to-your-app
+    name: Send Message payload to my App
+    config:
+      request:
+        body:
+          externalMessageId:
+            $var: $.input.get-all-message-fields-by-id.id
+          data:
+            $var: $.input.get-all-message-fields-by-id
+          customerId:
+            $var: $.user.internalId
+        uri: /api/messages/receive
+        method: POST
+    outputSchema:
+      type: object
+      properties:
+        response:
+          type: object
+          properties:
+            status:
+              type: integer
+            data: {}
+      title: Send Message payload to my App
+    links: []
+    dependencies: []
+autoCreateInstances: true
+isCustomized: false
+universalFlowRevision: 934b4b22-e673-4335-a75b-6347d490477b
+integration:
+  id: 6881440ff2eacefeb83c3ae1
+  name: Microsoft Teams
+  uuid: 8c24eb6c-563f-40c7-843a-5281ac6e08b5
+  key: microsoft-teams
+  state: READY
+  errors: []
+  createdAt: '2025-07-23T20:20:31.019Z'
+  updatedAt: '2025-09-21T19:44:20.684Z'
+  isDeactivated: false
+  logoUri: >-
+    https://static.integration.app/connectors/microsoft-teams/logo-af77620a-4317-47b1-a365-419da992ef0b.png
+  connectorId: 6466784e60f981f3ce696907
+  connectorVersion: 2.3.6
+  oAuthCallbackUri: https://api.integration.app/oauth-callback
+  hasMissingParameters: false
+  hasDocumentation: true
+  hasOperations: true
+  operationsCount: 391
+  hasData: true
+  dataCollectionsCount: 10
+  hasEvents: true
+  eventsCount: 4
+  hasGlobalWebhooks: false
+  hasUdm: true
+  authType: oauth2
+integrationKey: microsoft-teams

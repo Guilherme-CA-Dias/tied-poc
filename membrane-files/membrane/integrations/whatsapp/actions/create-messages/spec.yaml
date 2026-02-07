@@ -1,0 +1,102 @@
+id: 68ac7de2ed1cd64aebba4248
+name: 'Create: Messages'
+uuid: 5913f8f6-7900-4f6b-b3cc-e8a1eea36702
+key: create-messages
+state: READY
+errors: []
+revision: c3a74827-5811-48e7-b38d-53749498e62f
+createdAt: '2025-08-25T15:14:42.634Z'
+updatedAt: '2025-08-25T15:14:42.634Z'
+isDeactivated: false
+integrationId: 6881441c8bc4980214fdb45b
+parentId: 6888d2459428ff0cd8a73926
+inputSchema:
+  type: object
+  properties:
+    customerId:
+      type: string
+    internalMessageId:
+      type: string
+    data:
+      type: object
+      properties:
+        content:
+          type: string
+        sender:
+          type: string
+        recipient:
+          type: string
+        chatId:
+          type: string
+        chatName:
+          type: string
+        chatType:
+          type: string
+        platformId:
+          type: string
+        platformName:
+          type: string
+        messageType:
+          type: string
+        status:
+          type: string
+        sentTime:
+          type: string
+        createdTime:
+          type: string
+        createdBy:
+          type: string
+        updatedTime:
+          type: string
+        updatedBy:
+          type: string
+type: create-data-record
+config:
+  dataSource:
+    key: messages
+  fieldMapping:
+    key: messages
+    input:
+      $var: $.input.data
+isCustomized: false
+isPublic: false
+integration:
+  id: 6881441c8bc4980214fdb45b
+  name: Whatsapp
+  uuid: 4710a9d0-8b3d-402e-bf1a-25b852fe956f
+  key: whatsapp
+  state: READY
+  errors: []
+  createdAt: '2025-07-23T20:20:44.608Z'
+  updatedAt: '2025-07-23T20:20:44.948Z'
+  isDeactivated: false
+  logoUri: https://static.integration.app/connectors/whatsapp/logohq.png
+  connectorId: 6466785c60f981f3ce69691e
+  connectorVersion: 1.0.3
+  oAuthCallbackUri: https://api.integration.app/oauth-callback
+  hasMissingParameters: false
+  hasDocumentation: true
+  hasOperations: true
+  operationsCount: 55
+  hasData: true
+  dataCollectionsCount: 1
+  hasEvents: true
+  eventsCount: 1
+  hasGlobalWebhooks: true
+  hasUdm: true
+  appUuid: f47522b5-96db-474f-bd64-eb63f1de49d3
+  authType: client-credentials
+dependencies:
+  - id: 6888d2459428ff0cd8a73926
+    type: action
+    dependencyType: PARENT
+  - id: 689ceacbc6f23aeb17cae965
+    type: data-source
+    dependencyType: CONFIGURATION
+  - id: 689ceacbc6f23aeb17cae95a
+    type: field-mapping
+    dependencyType: CONFIGURATION
+  - id: 6881441c8bc4980214fdb45b
+    type: integration
+    dependencyType: PARENT
+integrationKey: whatsapp

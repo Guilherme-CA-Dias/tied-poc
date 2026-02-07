@@ -1,0 +1,64 @@
+id: 68814411f2eacefeb83c3b3d
+name: Messages
+uuid: b7f9f9d4-8893-4a31-894c-3cc4487588cf
+key: messages
+state: READY
+errors: []
+revision: 5d3f5037-a13b-4cc1-a795-55a255e5a47b
+createdAt: '2025-07-23T20:20:33.144Z'
+updatedAt: '2025-08-25T16:43:04.446Z'
+isDeactivated: false
+isUniversal: true
+dataSourceKey: messages
+appSchema:
+  type: object
+  properties:
+    id:
+      type: string
+    content:
+      type: string
+    ownerId:
+      type: string
+    chatId:
+      type: string
+    timestamp:
+      type: string
+    ownerName:
+      type: string
+direction: both
+defaultImportValue:
+  id:
+    $var: $.id
+  content:
+    $var: $.text
+  ownerId:
+    $var: $.ownerId
+  chatId:
+    $var: $.channelId
+  timestamp:
+    $var: $.createdTime
+  ownerName:
+    $var: $.createdBy
+  platformName: null
+  integrationId: null
+defaultExportValue:
+  subject:
+    $var: $.content
+  channelId:
+    $var: $.chatId
+  threadId:
+    $var: $.chatId
+  text:
+    $var: $.content
+  ownerId:
+    $var: $.ownerId
+importValue:
+  id:
+    $var: $.ts
+  content:
+    $var: $.text
+  ownerId:
+    $var: $.user
+  chatId:
+    $var: $.conversationId
+isCustomized: true

@@ -1,0 +1,42 @@
+id: 688144d99a588ae9206814b2
+name: Chats
+uuid: 1a74b7bd-fe18-4f48-ae20-eccbbfe9288c
+key: chats
+state: READY
+errors: []
+revision: b5f8fa4b-53b4-41c3-85a2-499e9a9be9e0
+createdAt: '2025-07-23T20:23:53.181Z'
+updatedAt: '2025-07-23T20:24:23.960Z'
+isDeactivated: false
+integrationId: 6881441c8bc4980214fdb45b
+universalDataSourceId: 688144c48b8c04079de42f2c
+collectionKey: messages
+isCustomized: true
+universalDataSourceRevision: 760c02bc-e220-43bd-bf0f-521ecf6b769b
+integration:
+  id: 6881441c8bc4980214fdb45b
+  name: Whatsapp
+  uuid: 4710a9d0-8b3d-402e-bf1a-25b852fe956f
+  key: whatsapp
+  state: READY
+  errors: []
+  createdAt: '2025-07-23T20:20:44.608Z'
+  updatedAt: '2025-07-23T20:20:44.948Z'
+  isDeactivated: false
+  logoUri: https://static.integration.app/connectors/whatsapp/logohq.png
+  connectorId: 6466785c60f981f3ce69691e
+  connectorVersion: 1.0.3
+  oAuthCallbackUri: https://api.integration.app/oauth-callback
+  hasMissingParameters: false
+  hasDocumentation: true
+  hasOperations: true
+  operationsCount: 55
+  hasData: true
+  dataCollectionsCount: 1
+  hasEvents: true
+  eventsCount: 1
+  hasGlobalWebhooks: true
+  hasUdm: true
+  appUuid: f47522b5-96db-474f-bd64-eb63f1de49d3
+  authType: client-credentials
+integrationKey: whatsapp

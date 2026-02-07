@@ -1,0 +1,43 @@
+id: 68814411f2eacefeb83c3b2d
+name: Messages
+uuid: 2c23caa5-9f46-4a01-81f6-5d8a779e7b03
+key: messages
+state: READY
+errors: []
+revision: aeefbe58-54eb-42ad-a43b-8ee170415c36
+createdAt: '2025-07-23T20:20:33.121Z'
+updatedAt: '2025-08-25T18:48:44.165Z'
+isDeactivated: false
+integrationId: 6881440ff2eacefeb83c3ae1
+universalDataSourceId: 68814411f2eacefeb83c3b20
+udm: messages
+collectionKey: channel-messages
+isCustomized: false
+universalDataSourceRevision: 567e3334-9b28-4b68-942b-65bfe9e37d9e
+integration:
+  id: 6881440ff2eacefeb83c3ae1
+  name: Microsoft Teams
+  uuid: 8c24eb6c-563f-40c7-843a-5281ac6e08b5
+  key: microsoft-teams
+  state: READY
+  errors: []
+  createdAt: '2025-07-23T20:20:31.019Z'
+  updatedAt: '2025-09-21T19:44:20.684Z'
+  isDeactivated: false
+  logoUri: >-
+    https://static.integration.app/connectors/microsoft-teams/logo-af77620a-4317-47b1-a365-419da992ef0b.png
+  connectorId: 6466784e60f981f3ce696907
+  connectorVersion: 2.3.6
+  oAuthCallbackUri: https://api.integration.app/oauth-callback
+  hasMissingParameters: false
+  hasDocumentation: true
+  hasOperations: true
+  operationsCount: 391
+  hasData: true
+  dataCollectionsCount: 10
+  hasEvents: true
+  eventsCount: 4
+  hasGlobalWebhooks: false
+  hasUdm: true
+  authType: oauth2
+integrationKey: microsoft-teams

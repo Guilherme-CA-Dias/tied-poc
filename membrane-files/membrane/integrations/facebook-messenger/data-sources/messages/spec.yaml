@@ -1,0 +1,44 @@
+id: 6896564beee371aad3ccb7cb
+name: Messages
+uuid: f2126b0f-3d4a-416c-8fe4-cebb9eeb346d
+key: messages
+state: READY
+errors: []
+revision: 49c44db9-c26f-48bf-b995-6f140a492d52
+createdAt: '2025-08-08T19:55:55.573Z'
+updatedAt: '2025-08-25T20:28:32.872Z'
+isDeactivated: false
+integrationId: 6896010055a57ed9b113282f
+universalDataSourceId: 68814411f2eacefeb83c3b20
+udm: messages
+collectionKey: messages
+isCustomized: true
+universalDataSourceRevision: 567e3334-9b28-4b68-942b-65bfe9e37d9e
+integration:
+  id: 6896010055a57ed9b113282f
+  name: Facebook Messenger
+  uuid: 91389725-5e3e-4a68-91ea-5f5cb3da4277
+  key: facebook-messenger
+  state: READY
+  errors: []
+  createdAt: '2025-08-08T13:52:00.654Z'
+  updatedAt: '2025-08-25T20:28:32.533Z'
+  isDeactivated: false
+  logoUri: >-
+    https://static.integration.app/connectors/facebook-messenger/asset-7ee28048-6ac8-4c68-b3d7-5686a014aac5.png
+  connectorId: 68790e093c393516b6806da5
+  connectorVersion: 1.0.0
+  oAuthCallbackUri: https://api.integration.app/oauth-callback
+  hasMissingParameters: false
+  hasDocumentation: true
+  hasOperations: true
+  operationsCount: 3
+  hasData: true
+  dataCollectionsCount: 2
+  hasEvents: true
+  eventsCount: 1
+  hasGlobalWebhooks: true
+  hasUdm: false
+  appUuid: 67561e97-c0e8-4dcd-9b03-53c93a066d3a
+  authType: oauth2
+integrationKey: facebook-messenger

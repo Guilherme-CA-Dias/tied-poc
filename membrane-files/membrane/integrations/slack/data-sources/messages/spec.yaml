@@ -1,0 +1,42 @@
+id: 68814411f2eacefeb83c3b2b
+name: Messages
+uuid: 94a57f3c-48ff-4ad6-a65d-3859866498fe
+key: messages
+state: READY
+errors: []
+revision: 94b3a8f6-779c-41e1-bcf7-b79883091167
+createdAt: '2025-07-23T20:20:33.120Z'
+updatedAt: '2025-07-23T20:20:33.120Z'
+isDeactivated: false
+integrationId: 6881440ff2eacefeb83c3adf
+universalDataSourceId: 68814411f2eacefeb83c3b20
+udm: messages
+collectionKey: messages
+isCustomized: false
+universalDataSourceRevision: 567e3334-9b28-4b68-942b-65bfe9e37d9e
+integration:
+  id: 6881440ff2eacefeb83c3adf
+  name: Slack
+  uuid: dfa66b83-509e-44bd-a2bd-9db171dbfdf6
+  key: slack
+  state: READY
+  errors: []
+  createdAt: '2025-07-23T20:20:31.017Z'
+  updatedAt: '2025-09-01T19:01:29.076Z'
+  isDeactivated: false
+  logoUri: https://static.integration.app/connectors/slack/logo.png
+  connectorId: 643084d0986ed1caad854e41
+  connectorVersion: 1.3.1
+  oAuthCallbackUri: https://api.integration.app/oauth-callback
+  hasMissingParameters: false
+  hasDocumentation: true
+  hasOperations: true
+  operationsCount: 246
+  hasData: true
+  dataCollectionsCount: 3
+  hasEvents: true
+  eventsCount: 79
+  hasGlobalWebhooks: true
+  hasUdm: true
+  authType: oauth2
+integrationKey: slack

@@ -1,0 +1,26 @@
+id: 688144b55c999fea55f50f91
+name: Get Chats
+uuid: 1a514a64-5274-4f7d-a8f8-c9e45fe818bc
+key: get-chats
+state: READY
+errors: []
+revision: 2046b900-c304-4d12-84dd-0be10a677be5
+createdAt: '2025-07-23T20:23:17.761Z'
+updatedAt: '2025-07-23T20:35:09.505Z'
+isDeactivated: false
+isUniversal: true
+inputSchema:
+  type: object
+  properties:
+    cursor:
+      type: string
+type: list-data-records
+config:
+  dataSource:
+    key: chats
+  cursor:
+    $var: $.input.cursor
+  fieldMapping:
+    key: chats
+isCustomized: true
+isPublic: false

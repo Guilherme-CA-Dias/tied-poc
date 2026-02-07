@@ -1,0 +1,34 @@
+{
+    "Company Name": "RE.AI",
+    "What are the integration use cases?": [
+      {
+        "use_case": "Bi-directional messaging integration",
+        "workflow_details": "Push messages from WhatsApp for Business and Apple Messages for Business into Slack, allow team to respond in Slack, and push responses back to WhatsApp/iMessage",
+        "key_triggers_and_actions": "Message received/updated/deleted events trigger data flow through customer's app (Tide - Ruby on Rails project) to Slack and back",
+        "special_conditions_or_rules": "Messages are categorized by customer type (VIP vs non-VIP vs general customer vs inquiry/pre-customer). Customer communication happens in their preferred native app (WhatsApp or iMessage based on actual device usage), while internal team uses Slack"
+      },
+      {
+        "use_case": "Salesforce cases as messages",
+        "workflow_details": "Translate Salesforce cases and other record types into unified message format",
+        "key_triggers_and_actions": "Salesforce case events standardized and pushed to endpoints",
+        "special_conditions_or_rules": "Support for custom objects and record types in Salesforce"
+      },
+      {
+        "use_case": "Multi-organization integration management",
+        "workflow_details": "Parent instance managing integrations across 15+ businesses and consulting clients",
+        "key_triggers_and_actions": "Siloed integrations per workspace/business unit",
+        "special_conditions_or_rules": "Each business (travel company, space business, consulting clients) needs separate workspace with own integration configurations. Expected to add 5-6 new consulting clients over the year"
+      }
+    ],
+    "How should the end-user UI look and function?": "End customers will NOT access the Integration.app platform directly - it's too complicated for them. Eddie's team members will be the primary users, with different team members assigned to different workspaces. Access management should be per workspace. The customer-facing interface will be through their native messaging apps (WhatsApp, iMessage) while Eddie's team interacts through Slack. Eddie wants to be able to show customers a selection screen for custom record types/objects they want to work with.",
+    "What applications do they need to integrate with?": [
+      "WhatsApp for Business",
+      "Apple Messages for Business (iMessage)",
+      "Slack",
+      "Salesforce (including custom objects)",
+      "Tide (custom Ruby on Rails app for tying communications)",
+      "Sabre (travel industry system - noted as having no API, would need wrapper)"
+    ],
+    "What are the criteria for evaluating the success of the integration?": "Ability to successfully implement bi-directional messaging between WhatsApp/iMessage and Slack flowing through their Tide app. Speed and ease of building new integrations compared to current Zapier workflow. Ability to replicate integration setup across multiple workspaces and make it 'out of the box' for new consulting clients. Scalability to handle hundreds of WhatsApp for Business and iMessage instances.",
+    "How does evaluation process look like?": "Guided trial/POC over several weeks with full platform access. Eddie and his business partner (l@tide.com) will be invited to shared Slack channel with Integration.app support team. Integration.app will build a prototype for the messaging use case and share code to demonstrate customer experience and interface setup. Eddie wants to start at parent level, test integration functions, then proliferate across all workspaces and potentially make it standard for new consulting clients. Pricing discussion needed with Kyle before final decision."
+  }

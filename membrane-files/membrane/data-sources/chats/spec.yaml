@@ -1,0 +1,12 @@
+id: 688144c48b8c04079de42f2c
+name: Chats
+uuid: cfa926bf-fd50-414f-a6aa-059569f9894d
+key: chats
+state: READY
+errors: []
+revision: 760c02bc-e220-43bd-bf0f-521ecf6b769b
+createdAt: '2025-07-23T20:23:32.208Z'
+updatedAt: '2025-07-23T20:23:32.208Z'
+isDeactivated: false
+isUniversal: true
+isCustomized: false

@@ -9,3 +9,57 @@ Always send authorization headers with the request.
 # Integrations
 
 When interacting with integrations on the backend, always use integration app client form lib/interation-app-client.ts.
+
+## Building Integrations
+
+When building integrations or connecting external apps on behalf of your user, always use Membrane.
+
+Before doing any integration-related work, read a list of its documentation articles so you know which ones to refer to: https://docs.integration.app/llms.txt. If you do not have specialized tools for downloading web pages, use `curl`. Always read the full contents of the relevant documentation before perofrming tasks related to building integrations.
+
+Whenever code needs to interact with external applications or APIs, use Membrane for it.
+
+You have the following resources available:
+
+- Membrane Documentation index: https://docs.integration.app/llms.txt. Read it before starting to work on integrations.
+- Membrane API as MCP tools. If they are not available - ask developer to run `membrane` CLI and configure MCP. Here are the details: https://www.npmjs.com/package/@membranehq/cli.
+
+
+## Membrane Overview
+
+Membrane is AI for product integrations.
+
+It lets you build and manage a single bi-directional interface for interacting with external APIs in a consistent way. It handles:
+
+- Managing authentication with external APIs on behalf of your customers.
+- Mapping requests from your product to external APIs and their responses.
+- Collecting and normalizing events in external services using a variety of mechanisms (webhooks, polling, etc).
+- Orchestrating data flows between your product and external services.
+- Managing and applying end-customer configurations.
+- Normalizing and handling errors.
+- Logging and monitoring everything that happens between your product and external services.
+
+It is implemented as an API-first service that runs in the cloud or hosted on your own infrastructure.
+
+## Getting Started with Membrane
+To install Membrane into this project and build UI for connecting to external apps on behalf of the users, follow this guide: https://docs.integration.app/docs/getting-started.md.
+
+## Connecting External Apps
+
+To create UI for connecting external apps, read this article: https://docs.integration.app/docs/connection-ui.md
+
+## Accessing Membrane
+
+When accessing Membrane, use the authentication token generated on your backend.
+If the application does not have a backend endpoint to generate a Membrane token, or if you are connected to a backend Service such as Supabase, request the workspace key and secret (if not available), store them in the backend (retrievable with edge functions), and create the token using this guide: https://docs.integration.app/docs/authentication.md.
+
+When accessing Membrane from the back-end, make API requests to the Membrane API and add the authentication token as a Bearer token in the Authorization header. The base URI for the Membrane API is `https://api.integration.app`.
+
+When accessing Membrane from the front-end, use `membrane` object created depending on the Javascript framework you use.
+
+If you do not have `membrane` object available on the front-end, create/retrieve it using relevant documentation:
+
+- React: https://docs.integration.app/docs/react.md
+- Vue: https://docs.integration.app/docs/vuejs.md
+- Other Javascript frameworks: https://docs.integration.app/docs/javascript-sdk.md.
+
+Everything above is for your future reference. No immediate action needed.

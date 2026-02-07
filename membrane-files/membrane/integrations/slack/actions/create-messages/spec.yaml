@@ -1,0 +1,101 @@
+id: 6888d336e551218bc487a753
+name: 'Create: Messages'
+uuid: 053cab2d-b67e-4fd1-aff1-0fbba2cb2866
+key: create-messages
+state: READY
+errors: []
+revision: b7b64907-7fd3-4d86-9937-17270d6d80a1
+createdAt: '2025-07-29T13:57:10.038Z'
+updatedAt: '2025-07-29T14:03:36.386Z'
+isDeactivated: false
+integrationId: 6881440ff2eacefeb83c3adf
+parentId: 6888d2459428ff0cd8a73926
+inputSchema:
+  type: object
+  properties:
+    customerId:
+      type: string
+    internalMessageId:
+      type: string
+    data:
+      type: object
+      properties:
+        content:
+          type: string
+        sender:
+          type: string
+        recipient:
+          type: string
+        chatId:
+          type: string
+        chatName:
+          type: string
+        chatType:
+          type: string
+        platformId:
+          type: string
+        platformName:
+          type: string
+        messageType:
+          type: string
+        status:
+          type: string
+        sentTime:
+          type: string
+        createdTime:
+          type: string
+        createdBy:
+          type: string
+        updatedTime:
+          type: string
+        updatedBy:
+          type: string
+type: create-data-record
+config:
+  dataSource:
+    key: messages
+  fieldMapping:
+    key: messages
+    input:
+      $var: $.input.data
+isCustomized: false
+isPublic: false
+integration:
+  id: 6881440ff2eacefeb83c3adf
+  name: Slack
+  uuid: dfa66b83-509e-44bd-a2bd-9db171dbfdf6
+  key: slack
+  state: READY
+  errors: []
+  createdAt: '2025-07-23T20:20:31.017Z'
+  updatedAt: '2025-09-01T19:01:29.076Z'
+  isDeactivated: false
+  logoUri: https://static.integration.app/connectors/slack/logo.png
+  connectorId: 643084d0986ed1caad854e41
+  connectorVersion: 1.3.1
+  oAuthCallbackUri: https://api.integration.app/oauth-callback
+  hasMissingParameters: false
+  hasDocumentation: true
+  hasOperations: true
+  operationsCount: 246
+  hasData: true
+  dataCollectionsCount: 3
+  hasEvents: true
+  eventsCount: 79
+  hasGlobalWebhooks: true
+  hasUdm: true
+  authType: oauth2
+dependencies:
+  - id: 6888d2459428ff0cd8a73926
+    type: action
+    dependencyType: PARENT
+  - id: 68814411f2eacefeb83c3b2b
+    type: data-source
+    dependencyType: CONFIGURATION
+  - id: 68814411f2eacefeb83c3b4c
+    type: field-mapping
+    dependencyType: CONFIGURATION
+  - id: 6881440ff2eacefeb83c3adf
+    type: integration
+    dependencyType: PARENT
+integrationKey: slack

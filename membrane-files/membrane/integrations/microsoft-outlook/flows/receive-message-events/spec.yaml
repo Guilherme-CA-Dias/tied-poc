@@ -1,0 +1,846 @@
+id: 68acc65a07ef7684b12e139e
+name: Receive Message Events
+uuid: 337c3f5e-9be8-4449-bb5b-abebccde4327
+key: receive-message-events
+state: READY
+errors: []
+revision: 934b4b22-e673-4335-a75b-6347d490477b
+createdAt: '2025-08-25T20:23:54.400Z'
+updatedAt: '2025-12-10T15:15:48.757Z'
+isDeactivated: false
+integrationId: 688773c60a582d3a4b0a1d28
+universalFlowId: 68814411f2eacefeb83c3b92
+nodes:
+  message-created-trigger:
+    type: data-record-created-trigger
+    name: Message Created Trigger
+    config:
+      dataSource:
+        key: messages
+      fieldMapping: {}
+    outputSchema:
+      type: object
+      properties:
+        type:
+          type: string
+        record:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+            uri:
+              type: string
+              format: url
+            createdTime:
+              type: string
+              format: datetime
+            updatedTime:
+              type: string
+              format: datetime
+            deletedTime:
+              type: string
+              format: datetime
+            createdById:
+              type: string
+            updatedById:
+              type: string
+            fields:
+              type: object
+              properties:
+                '@odata.context':
+                  type: string
+                '@odata.type':
+                  type: string
+                '@odata.etag':
+                  type: string
+                id:
+                  type: string
+                createdDateTime:
+                  type: string
+                lastModifiedDateTime:
+                  type: string
+                changeKey:
+                  type: string
+                categories:
+                  type: array
+                receivedDateTime:
+                  type: string
+                sentDateTime:
+                  type: string
+                hasAttachments:
+                  type: boolean
+                internetMessageId:
+                  type: string
+                subject:
+                  type: string
+                bodyPreview:
+                  type: string
+                importance:
+                  type: string
+                parentFolderId:
+                  type: string
+                  referenceCollection:
+                    key: mailfolders
+                conversationId:
+                  type: string
+                conversationIndex:
+                  type: string
+                isDeliveryReceiptRequested:
+                  type: boolean
+                isReadReceiptRequested:
+                  type: boolean
+                isRead:
+                  type: boolean
+                isDraft:
+                  type: boolean
+                webLink:
+                  type: string
+                inferenceClassification:
+                  type: string
+                meetingMessageType:
+                  type: string
+                type:
+                  type: string
+                isOutOfDate:
+                  type: boolean
+                isAllDay:
+                  type: boolean
+                isDelegated:
+                  type: boolean
+                responseRequested:
+                  type: boolean
+                allowNewTimeProposals:
+                  type: boolean
+                meetingRequestType:
+                  type: string
+                body:
+                  type: object
+                  properties:
+                    contentType:
+                      type: string
+                    content:
+                      type: string
+                sender:
+                  type: object
+                  properties:
+                    emailAddress:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                        address:
+                          type: string
+                from:
+                  type: object
+                  properties:
+                    emailAddress:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                        address:
+                          type: string
+                toRecipients:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      emailAddress:
+                        type: object
+                        properties:
+                          name:
+                            type: string
+                          address:
+                            type: string
+                ccRecipients:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      emailAddress:
+                        type: object
+                        properties:
+                          name:
+                            type: string
+                          address:
+                            type: string
+                bccRecipients:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      emailAddress:
+                        type: object
+                        properties:
+                          name:
+                            type: string
+                          address:
+                            type: string
+                replyTo:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      emailAddress:
+                        type: object
+                        properties:
+                          name:
+                            type: string
+                          address:
+                            type: string
+                flag:
+                  type: object
+                  properties:
+                    flagStatus:
+                      type: string
+                startDateTime:
+                  type: object
+                  properties:
+                    dateTime:
+                      type: string
+                    timeZone:
+                      type: string
+                endDateTime:
+                  type: object
+                  properties:
+                    dateTime:
+                      type: string
+                    timeZone:
+                      type: string
+                location:
+                  type: object
+                  properties:
+                    displayName:
+                      type: string
+                    locationType:
+                      type: string
+                    uniqueIdType:
+                      type: string
+                recurrence: {}
+                previousLocation:
+                  type: object
+                  properties:
+                    displayName:
+                      type: string
+                    locationType:
+                      type: string
+                    uniqueIdType:
+                      type: string
+                previousStartDateTime:
+                  type: object
+                  properties:
+                    dateTime:
+                      type: string
+                    timeZone:
+                      type: string
+                previousEndDateTime:
+                  type: object
+                  properties:
+                    dateTime:
+                      type: string
+                    timeZone:
+                      type: string
+                attachments:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      fileName:
+                        type: string
+                      fileUri:
+                        type: string
+                    writeOnly: true
+      title: Message Created Trigger
+    links:
+      - key: get-all-message-fields-by-id
+    dependencies: []
+  message-updated-trigger:
+    type: data-record-updated-trigger
+    name: Message Updated Trigger
+    config:
+      dataSource:
+        key: messages
+      fieldMapping: {}
+    outputSchema:
+      type: object
+      properties:
+        type:
+          type: string
+        record:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+            uri:
+              type: string
+              format: url
+            createdTime:
+              type: string
+              format: datetime
+            updatedTime:
+              type: string
+              format: datetime
+            deletedTime:
+              type: string
+              format: datetime
+            createdById:
+              type: string
+            updatedById:
+              type: string
+            fields:
+              type: object
+              properties:
+                '@odata.context':
+                  type: string
+                '@odata.type':
+                  type: string
+                '@odata.etag':
+                  type: string
+                id:
+                  type: string
+                createdDateTime:
+                  type: string
+                lastModifiedDateTime:
+                  type: string
+                changeKey:
+                  type: string
+                categories:
+                  type: array
+                receivedDateTime:
+                  type: string
+                sentDateTime:
+                  type: string
+                hasAttachments:
+                  type: boolean
+                internetMessageId:
+                  type: string
+                subject:
+                  type: string
+                bodyPreview:
+                  type: string
+                importance:
+                  type: string
+                parentFolderId:
+                  type: string
+                  referenceCollection:
+                    key: mailfolders
+                conversationId:
+                  type: string
+                conversationIndex:
+                  type: string
+                isDeliveryReceiptRequested:
+                  type: boolean
+                isReadReceiptRequested:
+                  type: boolean
+                isRead:
+                  type: boolean
+                isDraft:
+                  type: boolean
+                webLink:
+                  type: string
+                inferenceClassification:
+                  type: string
+                meetingMessageType:
+                  type: string
+                type:
+                  type: string
+                isOutOfDate:
+                  type: boolean
+                isAllDay:
+                  type: boolean
+                isDelegated:
+                  type: boolean
+                responseRequested:
+                  type: boolean
+                allowNewTimeProposals:
+                  type: boolean
+                meetingRequestType:
+                  type: string
+                body:
+                  type: object
+                  properties:
+                    contentType:
+                      type: string
+                    content:
+                      type: string
+                sender:
+                  type: object
+                  properties:
+                    emailAddress:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                        address:
+                          type: string
+                from:
+                  type: object
+                  properties:
+                    emailAddress:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                        address:
+                          type: string
+                toRecipients:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      emailAddress:
+                        type: object
+                        properties:
+                          name:
+                            type: string
+                          address:
+                            type: string
+                ccRecipients:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      emailAddress:
+                        type: object
+                        properties:
+                          name:
+                            type: string
+                          address:
+                            type: string
+                bccRecipients:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      emailAddress:
+                        type: object
+                        properties:
+                          name:
+                            type: string
+                          address:
+                            type: string
+                replyTo:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      emailAddress:
+                        type: object
+                        properties:
+                          name:
+                            type: string
+                          address:
+                            type: string
+                flag:
+                  type: object
+                  properties:
+                    flagStatus:
+                      type: string
+                startDateTime:
+                  type: object
+                  properties:
+                    dateTime:
+                      type: string
+                    timeZone:
+                      type: string
+                endDateTime:
+                  type: object
+                  properties:
+                    dateTime:
+                      type: string
+                    timeZone:
+                      type: string
+                location:
+                  type: object
+                  properties:
+                    displayName:
+                      type: string
+                    locationType:
+                      type: string
+                    uniqueIdType:
+                      type: string
+                recurrence: {}
+                previousLocation:
+                  type: object
+                  properties:
+                    displayName:
+                      type: string
+                    locationType:
+                      type: string
+                    uniqueIdType:
+                      type: string
+                previousStartDateTime:
+                  type: object
+                  properties:
+                    dateTime:
+                      type: string
+                    timeZone:
+                      type: string
+                previousEndDateTime:
+                  type: object
+                  properties:
+                    dateTime:
+                      type: string
+                    timeZone:
+                      type: string
+                attachments:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      fileName:
+                        type: string
+                      fileUri:
+                        type: string
+                    writeOnly: true
+      title: Message Updated Trigger
+    links:
+      - key: get-all-message-fields-by-id
+    dependencies: []
+  get-all-message-fields-by-id:
+    type: find-data-record-by-id
+    name: Get all Message fields by Id
+    config:
+      dataSource:
+        key: messages
+      fieldMapping:
+        key: messages
+        includeRawFields: true
+      id:
+        $var: $.input.message-created-trigger.record.id
+    outputSchema:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        uri:
+          type: string
+          format: url
+        createdTime:
+          type: string
+          format: datetime
+        updatedTime:
+          type: string
+          format: datetime
+        deletedTime:
+          type: string
+          format: datetime
+        createdById:
+          type: string
+        updatedById:
+          type: string
+        fields:
+          type: object
+          properties:
+            id:
+              type: string
+              title: Id
+            content:
+              type: string
+              title: Content
+            ownerId:
+              type: string
+              title: Owner Id
+            chatId:
+              type: string
+              title: Chat Id
+            timestamp:
+              type: string
+              title: Timestamp
+            ownerName:
+              type: string
+              title: Owner Name
+        rawFields:
+          type: object
+          properties:
+            '@odata.context':
+              type: string
+            '@odata.type':
+              type: string
+            '@odata.etag':
+              type: string
+            id:
+              type: string
+            createdDateTime:
+              type: string
+            lastModifiedDateTime:
+              type: string
+            changeKey:
+              type: string
+            categories:
+              type: array
+            receivedDateTime:
+              type: string
+            sentDateTime:
+              type: string
+            hasAttachments:
+              type: boolean
+            internetMessageId:
+              type: string
+            subject:
+              type: string
+            bodyPreview:
+              type: string
+            importance:
+              type: string
+            parentFolderId:
+              type: string
+              referenceCollection:
+                key: mailfolders
+            conversationId:
+              type: string
+            conversationIndex:
+              type: string
+            isDeliveryReceiptRequested:
+              type: boolean
+            isReadReceiptRequested:
+              type: boolean
+            isRead:
+              type: boolean
+            isDraft:
+              type: boolean
+            webLink:
+              type: string
+            inferenceClassification:
+              type: string
+            meetingMessageType:
+              type: string
+            type:
+              type: string
+            isOutOfDate:
+              type: boolean
+            isAllDay:
+              type: boolean
+            isDelegated:
+              type: boolean
+            responseRequested:
+              type: boolean
+            allowNewTimeProposals:
+              type: boolean
+            meetingRequestType:
+              type: string
+            body:
+              type: object
+              properties:
+                contentType:
+                  type: string
+                content:
+                  type: string
+            sender:
+              type: object
+              properties:
+                emailAddress:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    address:
+                      type: string
+            from:
+              type: object
+              properties:
+                emailAddress:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    address:
+                      type: string
+            toRecipients:
+              type: array
+              items:
+                type: object
+                properties:
+                  emailAddress:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                      address:
+                        type: string
+            ccRecipients:
+              type: array
+              items:
+                type: object
+                properties:
+                  emailAddress:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                      address:
+                        type: string
+            bccRecipients:
+              type: array
+              items:
+                type: object
+                properties:
+                  emailAddress:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                      address:
+                        type: string
+            replyTo:
+              type: array
+              items:
+                type: object
+                properties:
+                  emailAddress:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                      address:
+                        type: string
+            flag:
+              type: object
+              properties:
+                flagStatus:
+                  type: string
+            startDateTime:
+              type: object
+              properties:
+                dateTime:
+                  type: string
+                timeZone:
+                  type: string
+            endDateTime:
+              type: object
+              properties:
+                dateTime:
+                  type: string
+                timeZone:
+                  type: string
+            location:
+              type: object
+              properties:
+                displayName:
+                  type: string
+                locationType:
+                  type: string
+                uniqueIdType:
+                  type: string
+            recurrence: {}
+            previousLocation:
+              type: object
+              properties:
+                displayName:
+                  type: string
+                locationType:
+                  type: string
+                uniqueIdType:
+                  type: string
+            previousStartDateTime:
+              type: object
+              properties:
+                dateTime:
+                  type: string
+                timeZone:
+                  type: string
+            previousEndDateTime:
+              type: object
+              properties:
+                dateTime:
+                  type: string
+                timeZone:
+                  type: string
+            attachments:
+              type: array
+              items:
+                type: object
+                properties:
+                  fileName:
+                    type: string
+                  fileUri:
+                    type: string
+                writeOnly: true
+      title: Get all Message fields by Id
+    links:
+      - key: send-message-payload-to-my-app
+    dependencies: []
+  message-deleted-trigger:
+    type: data-record-deleted-trigger
+    name: Message Deleted Trigger
+    config:
+      dataSource:
+        key: messages
+      fieldMapping: {}
+    outputSchema:
+      type: object
+      properties:
+        type:
+          type: string
+        record:
+          type: object
+          properties:
+            id:
+              type: string
+      title: Message Deleted Trigger
+    links:
+      - key: send-message-payload-to-my-app
+    dependencies: []
+  send-message-payload-to-my-app:
+    type: api-request-to-your-app
+    name: Send Message payload to my App
+    config:
+      request:
+        body:
+          externalMessageId:
+            $var: $.input.get-all-message-fields-by-id.id
+          data:
+            $var: $.input.get-all-message-fields-by-id
+          customerId:
+            $var: $.user.internalId
+        uri: /api/messages/receive
+        method: POST
+    outputSchema:
+      type: object
+      properties:
+        response:
+          type: object
+          properties:
+            status:
+              type: integer
+            data: {}
+      title: Send Message payload to my App
+    links: []
+    dependencies: []
+autoCreateInstances: true
+isCustomized: false
+universalFlowRevision: 934b4b22-e673-4335-a75b-6347d490477b
+integration:
+  id: 688773c60a582d3a4b0a1d28
+  name: Microsoft Outlook
+  uuid: 9b5ee5e4-de99-4cc5-809e-84b98d5083a5
+  key: microsoft-outlook
+  state: READY
+  errors: []
+  createdAt: '2025-07-28T12:57:42.697Z'
+  updatedAt: '2025-08-25T19:46:41.298Z'
+  isDeactivated: false
+  logoUri: >-
+    https://static.integration.app/connectors/microsoft-outlook/logo-32b01f8c-072d-412b-be06-67d1f341f3ef.png
+  connectorId: 6466784d60f981f3ce696905
+  connectorVersion: 1.3.1
+  oAuthCallbackUri: https://api.integration.app/oauth-callback
+  hasMissingParameters: false
+  hasDocumentation: true
+  hasOperations: true
+  operationsCount: 3627
+  hasData: true
+  dataCollectionsCount: 6
+  hasEvents: false
+  eventsCount: 0
+  hasGlobalWebhooks: false
+  hasUdm: true
+  appUuid: 692b51bd-0b1b-4136-9a06-399d5972ce65
+  authType: oauth2
+integrationKey: microsoft-outlook

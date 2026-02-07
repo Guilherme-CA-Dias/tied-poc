@@ -1,0 +1,111 @@
+id: 68814411f2eacefeb83c3b4e
+name: Messages
+uuid: ce3b120c-580d-4242-92d9-3d38dda8eaa3
+key: messages
+state: READY
+errors: []
+revision: eef6839b-947a-4f40-b6bb-87a5071e5138
+createdAt: '2025-07-23T20:20:33.201Z'
+updatedAt: '2025-08-25T20:18:48.566Z'
+isDeactivated: false
+integrationId: 6881440ff2eacefeb83c3ae1
+universalFieldMappingId: 68814411f2eacefeb83c3b3d
+dataSourceKey: messages
+appSchema:
+  type: object
+  properties:
+    id:
+      type: string
+    content:
+      type: string
+    ownerId:
+      type: string
+    chatId:
+      type: string
+    timestamp:
+      type: string
+    ownerName:
+      type: string
+direction: both
+defaultImportValue:
+  id:
+    $var: $.id
+  content:
+    $var: $.text
+  ownerId:
+    $var: $.ownerId
+  chatId:
+    $var: $.channelId
+  timestamp:
+    $var: $.createdTime
+  ownerName:
+    $var: $.createdBy
+  platformName: null
+  integrationId: null
+defaultExportValue:
+  subject:
+    $var: $.content
+  channelId:
+    $var: $.chatId
+  threadId:
+    $var: $.chatId
+  text:
+    $var: $.content
+  ownerId:
+    $var: $.ownerId
+importValue:
+  id:
+    $var: $.id
+  content:
+    $var: $.body.content
+  ownerId:
+    $var: $.from.user.id
+  platformName: Microsoft Teams
+  integrationId: null
+  chatId:
+    $var: $.chatId
+  timestamp:
+    $var: $.createdDateTime
+  ownerName:
+    $var: $.from.user.displayName
+exportValue:
+  body:
+    contentType: text
+    content:
+      $var: $.content
+  from:
+    user:
+      id:
+        $var: $.ownerId
+  messageType: message
+  subject:
+    $var: $.content
+isCustomized: true
+universalFieldMappingRevision: 5d3f5037-a13b-4cc1-a795-55a255e5a47b
+integration:
+  id: 6881440ff2eacefeb83c3ae1
+  name: Microsoft Teams
+  uuid: 8c24eb6c-563f-40c7-843a-5281ac6e08b5
+  key: microsoft-teams
+  state: READY
+  errors: []
+  createdAt: '2025-07-23T20:20:31.019Z'
+  updatedAt: '2025-09-21T19:44:20.684Z'
+  isDeactivated: false
+  logoUri: >-
+    https://static.integration.app/connectors/microsoft-teams/logo-af77620a-4317-47b1-a365-419da992ef0b.png
+  connectorId: 6466784e60f981f3ce696907
+  connectorVersion: 2.3.6
+  oAuthCallbackUri: https://api.integration.app/oauth-callback
+  hasMissingParameters: false
+  hasDocumentation: true
+  hasOperations: true
+  operationsCount: 391
+  hasData: true
+  dataCollectionsCount: 10
+  hasEvents: true
+  eventsCount: 4
+  hasGlobalWebhooks: false
+  hasUdm: true
+  authType: oauth2
+integrationKey: microsoft-teams

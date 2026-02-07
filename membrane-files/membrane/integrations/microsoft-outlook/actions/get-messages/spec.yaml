@@ -1,0 +1,81 @@
+id: 68acc032b4ca6dc1f6581e82
+name: Get Messages
+uuid: 0295cb3d-6447-4a24-954a-2e08b666736a
+key: get-messages
+state: READY
+errors: []
+revision: b4d1801c-70e8-410e-8ccb-118199d88b65
+createdAt: '2025-08-25T19:57:38.422Z'
+updatedAt: '2025-08-25T20:14:20.125Z'
+isDeactivated: false
+integrationId: 688773c60a582d3a4b0a1d28
+parentId: 68814411f2eacefeb83c3b64
+inputSchema:
+  type: object
+  properties:
+    cursor:
+      type: string
+    channelId:
+      type: string
+type: list-data-records
+config:
+  cursor:
+    $var: $.input.cursor
+  dataSource:
+    collectionKey: messages
+  override:
+    apiRequests:
+      - match:
+          path: https://graph.microsoft.com/v1.0/me/messages
+          method: GET
+        patch:
+          query:
+            $top: '100'
+            $filter:
+              $tpl:
+                template: conversationId eq '{1756152825813}'
+                values:
+                  '1756152825813':
+                    $var: $.input.channelId
+  fieldMapping:
+    key: messages
+isCustomized: true
+isPublic: false
+integration:
+  id: 688773c60a582d3a4b0a1d28
+  name: Microsoft Outlook
+  uuid: 9b5ee5e4-de99-4cc5-809e-84b98d5083a5
+  key: microsoft-outlook
+  state: READY
+  errors: []
+  createdAt: '2025-07-28T12:57:42.697Z'
+  updatedAt: '2025-08-25T19:46:41.298Z'
+  isDeactivated: false
+  logoUri: >-
+    https://static.integration.app/connectors/microsoft-outlook/logo-32b01f8c-072d-412b-be06-67d1f341f3ef.png
+  connectorId: 6466784d60f981f3ce696905
+  connectorVersion: 1.3.1
+  oAuthCallbackUri: https://api.integration.app/oauth-callback
+  hasMissingParameters: false
+  hasDocumentation: true
+  hasOperations: true
+  operationsCount: 3627
+  hasData: true
+  dataCollectionsCount: 6
+  hasEvents: false
+  eventsCount: 0
+  hasGlobalWebhooks: false
+  hasUdm: true
+  appUuid: 692b51bd-0b1b-4136-9a06-399d5972ce65
+  authType: oauth2
+dependencies:
+  - id: 68814411f2eacefeb83c3b64
+    type: action
+    dependencyType: PARENT
+  - id: 68acc032b4ca6dc1f6581e8c
+    type: field-mapping
+    dependencyType: CONFIGURATION
+  - id: 688773c60a582d3a4b0a1d28
+    type: integration
+    dependencyType: PARENT
+integrationKey: microsoft-outlook

@@ -43,3 +43,19 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   @apply bg-background text-foreground;
 }
+
+/* ChatScope UI dark mode support */
+.dark .cs-conversation__content,
+.dark .cs-message__content,
+.dark .cs-message-input__content-editor {
+  @apply bg-gray-800 text-gray-100;
+}
+
+.dark .cs-conversation__info,
+.dark .cs-message__header {
+  @apply text-gray-300;
+}
+
+.dark .cs-conversation--active {
+  @apply bg-gray-700;
+}

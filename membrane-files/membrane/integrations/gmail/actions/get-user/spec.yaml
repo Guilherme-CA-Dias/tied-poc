@@ -1,0 +1,58 @@
+id: 689ce829eee49d22deea8fdb
+name: Get User
+uuid: 418dd960-ac75-4716-afc7-c6b8927f787a
+key: get-user
+state: READY
+errors: []
+revision: 4f2e5399-eae2-4b0b-9fbb-6e3c0d1c2a0b
+createdAt: '2025-08-13T19:31:53.189Z'
+updatedAt: '2025-08-25T14:56:39.926Z'
+isDeactivated: false
+integrationId: 688773c67e68e15f9f5d9f44
+parentId: 688773a10fd23b4596ee34d3
+type: run-javascript
+config:
+  code: "async function fetchGmailThreadInfo(externalApiClient) {\n\ttry {\n\t\t// Step 1: Fetch messages (in:sent messages)\n\t\tconst messagesResponse = await externalApiClient.get(\n\t\t\t`https://gmail.googleapis.com/gmail/v1/users/me/messages?q=in:sent`\n\t\t);\n\n\t\tconst messages = messagesResponse?.messages;\n\t\tif (!messages || messages.length === 0) {\n\t\t\tthrow new Error(\"No messages found in 'in:sent' query.\");\n\t\t}\n\n\t\tconst firstThreadId = messages[0].threadId;\n\n\t\t// Step 2: Fetch full thread details\n\t\tconst threadResponse = await externalApiClient.get(\n\t\t\t`https://gmail.googleapis.com/gmail/v1/users/me/threads/${firstThreadId}?format=full`\n\t\t);\n\n\t\tconst headers = threadResponse?.messages?.[0]?.payload?.headers || [];\n\n\t\tconst fromHeader = headers.find((h) => h.name.toLowerCase() === \"from\");\n\n\t\tif (!fromHeader) {\n\t\t\tthrow new Error(\n\t\t\t\t`\"From\" header not found in thread ${firstThreadId}. Available headers: ${headers\n\t\t\t\t\t.map((h) => h.name)\n\t\t\t\t\t.join(\", \")}`\n\t\t\t);\n\t\t}\n\n\t\treturn {\n\t\t\tuserId: fromHeader.value,\n\t\t\tplatform: \"Gmail\",\n\t\t};\n\t} catch (error) {\n\t\tthrow error;\n\t}\n}\n\nmodule.exports = async function ({ input, externalApiClient }) {\n\ttry {\n\t\t// Fetch Gmail thread information\n\t\tconst threadInfo = await fetchGmailThreadInfo(externalApiClient);\n\n\t\t// Return the simplified result structure\n\t\treturn threadInfo;\n\t} catch (error) {\n\t\tthrow error;\n\t}\n};\n"
+  outputSchema:
+    type: object
+    properties:
+      userId:
+        type: string
+      platform:
+        type: string
+isCustomized: true
+isPublic: false
+integration:
+  id: 688773c67e68e15f9f5d9f44
+  name: Gmail
+  uuid: 7770b04b-d62c-41f8-bfab-de4d0b452631
+  key: gmail
+  state: READY
+  errors: []
+  createdAt: '2025-07-28T12:57:42.703Z'
+  updatedAt: '2025-09-21T19:42:35.560Z'
+  isDeactivated: false
+  logoUri: https://static.integration.app/connectors/gmail/logo.png
+  connectorId: 64300cd1986ed1caad6e23ae
+  connectorVersion: 1.5.2
+  oAuthCallbackUri: https://api.integration.app/oauth-callback
+  hasMissingParameters: false
+  hasDocumentation: true
+  hasOperations: true
+  operationsCount: 81
+  hasData: true
+  dataCollectionsCount: 3
+  hasEvents: false
+  eventsCount: 0
+  hasGlobalWebhooks: false
+  hasUdm: true
+  appUuid: 86df8323-db7d-4622-a3e9-5b4c0f725177
+  authType: oauth2
+dependencies:
+  - id: 688773a10fd23b4596ee34d3
+    type: action
+    dependencyType: PARENT
+  - id: 688773c67e68e15f9f5d9f44
+    type: integration
+    dependencyType: PARENT
+integrationKey: gmail

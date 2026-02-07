@@ -1,0 +1,11 @@
+id: 68814411f2eacefeb83c3c6a
+name: Two-way realtime sync of Messages
+uuid: b19e71b5-ded9-472f-b11b-9b25a4237794
+key: two-way-realtime-sync-of-messages
+createdAt: '2025-07-23T20:20:33.899Z'
+updatedAt: '2025-08-05T13:27:29.001Z'
+isDeactivated: false
+isUniversal: true
+scenarioTemplateId: 66ab88de09fffb7fdecebda9
+isCustomized: false
+isPublic: false

@@ -1,0 +1,44 @@
+id: 68acc032b4ca6dc1f6581e92
+name: Messages
+uuid: 563e66a1-b77c-4069-8324-687c7a3f4b0a
+key: messages
+state: READY
+errors: []
+revision: 658d5e86-e7b5-4689-ab6a-6615ba24667e
+createdAt: '2025-08-25T19:57:38.286Z'
+updatedAt: '2025-08-25T19:58:33.954Z'
+isDeactivated: false
+integrationId: 688773c60a582d3a4b0a1d28
+universalDataSourceId: 68814411f2eacefeb83c3b20
+udm: messages
+collectionKey: messages
+isCustomized: true
+universalDataSourceRevision: 567e3334-9b28-4b68-942b-65bfe9e37d9e
+integration:
+  id: 688773c60a582d3a4b0a1d28
+  name: Microsoft Outlook
+  uuid: 9b5ee5e4-de99-4cc5-809e-84b98d5083a5
+  key: microsoft-outlook
+  state: READY
+  errors: []
+  createdAt: '2025-07-28T12:57:42.697Z'
+  updatedAt: '2025-08-25T19:46:41.298Z'
+  isDeactivated: false
+  logoUri: >-
+    https://static.integration.app/connectors/microsoft-outlook/logo-32b01f8c-072d-412b-be06-67d1f341f3ef.png
+  connectorId: 6466784d60f981f3ce696905
+  connectorVersion: 1.3.1
+  oAuthCallbackUri: https://api.integration.app/oauth-callback
+  hasMissingParameters: false
+  hasDocumentation: true
+  hasOperations: true
+  operationsCount: 3627
+  hasData: true
+  dataCollectionsCount: 6
+  hasEvents: false
+  eventsCount: 0
+  hasGlobalWebhooks: false
+  hasUdm: true
+  appUuid: 692b51bd-0b1b-4136-9a06-399d5972ce65
+  authType: oauth2
+integrationKey: microsoft-outlook

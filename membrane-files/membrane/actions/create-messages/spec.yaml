@@ -1,0 +1,61 @@
+id: 6888d2459428ff0cd8a73926
+name: 'Create: Messages'
+uuid: d46e756d-94b1-4a30-b70a-cccc9ee5838d
+key: create-messages
+state: READY
+errors: []
+revision: bd211cec-33c7-461b-8790-7449c1478dc6
+createdAt: '2025-07-29T13:53:09.716Z'
+updatedAt: '2025-07-29T14:03:36.326Z'
+isDeactivated: false
+isUniversal: true
+inputSchema:
+  type: object
+  properties:
+    customerId:
+      type: string
+    internalMessageId:
+      type: string
+    data:
+      type: object
+      properties:
+        content:
+          type: string
+        sender:
+          type: string
+        recipient:
+          type: string
+        chatId:
+          type: string
+        chatName:
+          type: string
+        chatType:
+          type: string
+        platformId:
+          type: string
+        platformName:
+          type: string
+        messageType:
+          type: string
+        status:
+          type: string
+        sentTime:
+          type: string
+        createdTime:
+          type: string
+        createdBy:
+          type: string
+        updatedTime:
+          type: string
+        updatedBy:
+          type: string
+type: create-data-record
+config:
+  dataSource:
+    key: messages
+  fieldMapping:
+    key: messages
+    input:
+      $var: $.input.data
+isCustomized: true
+isPublic: false

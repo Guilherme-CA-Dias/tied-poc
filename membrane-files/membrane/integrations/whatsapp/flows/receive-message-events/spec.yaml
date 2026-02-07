@@ -1,0 +1,417 @@
+id: 689ceacbc6f23aeb17cae98e
+name: Receive Message Events
+uuid: 3518cade-5af7-44a4-a7b6-14fe86e6362d
+key: receive-message-events
+state: READY
+errors: []
+revision: 48ca077c-dd41-4708-8dbb-da64d9ff6fb1
+createdAt: '2025-08-13T19:43:07.454Z'
+updatedAt: '2025-12-10T15:15:48.643Z'
+isDeactivated: false
+integrationId: 6881441c8bc4980214fdb45b
+universalFlowId: 68814411f2eacefeb83c3b92
+nodes:
+  message-created-trigger:
+    type: data-record-created-trigger
+    name: Message Created Trigger
+    config:
+      dataSource:
+        key: messages
+      fieldMapping: {}
+    outputSchema:
+      type: object
+      properties:
+        type:
+          type: string
+        record:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+            uri:
+              type: string
+              format: url
+            createdTime:
+              type: string
+              format: datetime
+            updatedTime:
+              type: string
+              format: datetime
+            deletedTime:
+              type: string
+              format: datetime
+            createdById:
+              type: string
+            updatedById:
+              type: string
+            fields:
+              type: object
+              properties:
+                type:
+                  type: string
+                  default: text
+                  readOnly: true
+                to:
+                  type: string
+                  description: >-
+                    WhatsApp ID or phone number of the customer you want to send
+                    a message to.
+                text:
+                  type: object
+                  properties:
+                    body:
+                      type: string
+                    preview_url:
+                      type: boolean
+                  required:
+                    - body
+                context:
+                  type: object
+                  properties:
+                    message_id:
+                      type: string
+                biz_opaque_callback_data:
+                  type: string
+                  readOnly: true
+              required:
+                - to
+                - text
+      title: Message Created Trigger
+    links:
+      - key: get-all-message-fields-by-id
+    dependencies: []
+  message-updated-trigger:
+    type: data-record-updated-trigger
+    name: Message Updated Trigger
+    config:
+      dataSource:
+        key: messages
+      fieldMapping: {}
+    outputSchema:
+      type: object
+      properties:
+        type:
+          type: string
+        record:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+            uri:
+              type: string
+              format: url
+            createdTime:
+              type: string
+              format: datetime
+            updatedTime:
+              type: string
+              format: datetime
+            deletedTime:
+              type: string
+              format: datetime
+            createdById:
+              type: string
+            updatedById:
+              type: string
+            fields:
+              type: object
+              properties:
+                type:
+                  type: string
+                  default: text
+                  readOnly: true
+                to:
+                  type: string
+                  description: >-
+                    WhatsApp ID or phone number of the customer you want to send
+                    a message to.
+                text:
+                  type: object
+                  properties:
+                    body:
+                      type: string
+                    preview_url:
+                      type: boolean
+                  required:
+                    - body
+                context:
+                  type: object
+                  properties:
+                    message_id:
+                      type: string
+                biz_opaque_callback_data:
+                  type: string
+                  readOnly: true
+              required:
+                - to
+                - text
+      title: Message Updated Trigger
+    links:
+      - key: get-all-message-fields-by-id
+    dependencies: []
+  get-all-message-fields-by-id:
+    type: find-data-record-by-id
+    name: Get all Message fields by Id
+    config:
+      dataSource:
+        key: messages
+      fieldMapping:
+        key: messages
+        includeRawFields: true
+      id:
+        $var: $.input.message-created-trigger.record.id
+    outputSchema:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        uri:
+          type: string
+          format: url
+        createdTime:
+          type: string
+          format: datetime
+        updatedTime:
+          type: string
+          format: datetime
+        deletedTime:
+          type: string
+          format: datetime
+        createdById:
+          type: string
+        updatedById:
+          type: string
+        fields:
+          type: object
+          properties:
+            id:
+              type: string
+              title: Id
+              isImplied: true
+            content:
+              type: string
+              title: Content
+              isImplied: true
+            ownerId:
+              type: string
+              title: Owner Id
+              description: >-
+                WhatsApp ID or phone number of the customer you want to send a
+                message to.
+              isImplied: true
+            chatId:
+              type: string
+              title: Chat Id
+              description: >-
+                WhatsApp ID or phone number of the customer you want to send a
+                message to.
+              isImplied: true
+            timestamp:
+              type: string
+              title: Timestamp
+            ownerName:
+              type: string
+              title: Owner Name
+              description: >-
+                WhatsApp ID or phone number of the customer you want to send a
+                message to.
+              isImplied: true
+          isImplied: true
+        rawFields:
+          type: object
+          properties:
+            type:
+              type: string
+              default: text
+              readOnly: true
+            to:
+              type: string
+              description: >-
+                WhatsApp ID or phone number of the customer you want to send a
+                message to.
+            text:
+              type: object
+              properties:
+                body:
+                  type: string
+                preview_url:
+                  type: boolean
+              required:
+                - body
+            context:
+              type: object
+              properties:
+                message_id:
+                  type: string
+            biz_opaque_callback_data:
+              type: string
+              readOnly: true
+          required:
+            - to
+            - text
+      title: Get all Message fields by Id
+    links:
+      - key: send-message-payload-to-my-app
+    dependencies: []
+  message-deleted-trigger:
+    type: data-record-deleted-trigger
+    name: Message Deleted Trigger
+    config:
+      dataSource:
+        key: messages
+      fieldMapping: {}
+    outputSchema:
+      type: object
+      properties:
+        type:
+          type: string
+        record:
+          type: object
+          properties:
+            id:
+              type: string
+      title: Message Deleted Trigger
+    links:
+      - key: send-message-payload-to-my-app
+    dependencies: []
+  send-message-payload-to-my-app:
+    type: api-request-to-your-app
+    name: Send Message payload to my App
+    config:
+      request:
+        body:
+          externalMessageId:
+            $var: $.input.message-received.messages[0].id
+          customerId:
+            $var: $.user.internalId
+          data:
+            id:
+              $var: $.input.message-received.messages[0].id
+            content:
+              $var: $.input.message-received.messages[0].text.body
+            ownerId:
+              $var: $.input.message-received.messages[0].from
+            chatId:
+              $var: $.input.message-received.contacts[0].wa_id
+            timestamp:
+              $var: $.input.message-received.messages[0].timestamp
+            ownerName:
+              $var: $.input.message-received.contacts[0].profile.name
+            platformName: Whatsapp
+        uri: /api/messages/receive
+        method: POST
+    outputSchema:
+      type: object
+      properties:
+        response:
+          type: object
+          properties:
+            status:
+              type: integer
+            data: {}
+      title: Send Message payload to my App
+    links: []
+    dependencies: []
+  message-received:
+    type: connector-event-trigger
+    name: Message Received
+    config:
+      eventKey: message-received
+    outputSchema:
+      type: object
+      properties:
+        messaging_product:
+          type: string
+          description: The messaging product, always "whatsapp".
+        metadata:
+          type: object
+          description: Metadata related to the message.
+          properties:
+            display_phone_number:
+              type: string
+              description: The display phone number associated with the message.
+            phone_number_id:
+              type: string
+              description: The unique ID for the phone number.
+        contacts:
+          type: array
+          description: List of contacts involved in the message.
+          items:
+            type: object
+            properties:
+              profile:
+                type: object
+                description: Profile information of the contact.
+                properties:
+                  name:
+                    type: string
+                    description: The name of the contact.
+              wa_id:
+                type: string
+                description: The WhatsApp ID of the contact.
+        messages:
+          type: array
+          description: List of messages received.
+          items:
+            type: object
+            properties:
+              from:
+                type: string
+                description: The WhatsApp ID of the sender.
+              id:
+                type: string
+                description: The unique message ID.
+              timestamp:
+                type: integer
+                format: int64
+                description: The timestamp when the message was sent.
+              text:
+                type: object
+                description: The content of the message if it is a text message.
+                properties:
+                  body:
+                    type: string
+                    description: The message body.
+              type:
+                type: string
+                description: The type of the message (e.g., "text").
+      title: Message Received
+    links:
+      - key: get-all-message-fields-by-id
+    dependencies: []
+autoCreateInstances: true
+isCustomized: true
+universalFlowRevision: 934b4b22-e673-4335-a75b-6347d490477b
+integration:
+  id: 6881441c8bc4980214fdb45b
+  name: Whatsapp
+  uuid: 4710a9d0-8b3d-402e-bf1a-25b852fe956f
+  key: whatsapp
+  state: READY
+  errors: []
+  createdAt: '2025-07-23T20:20:44.608Z'
+  updatedAt: '2025-07-23T20:20:44.948Z'
+  isDeactivated: false
+  logoUri: https://static.integration.app/connectors/whatsapp/logohq.png
+  connectorId: 6466785c60f981f3ce69691e
+  connectorVersion: 1.0.3
+  oAuthCallbackUri: https://api.integration.app/oauth-callback
+  hasMissingParameters: false
+  hasDocumentation: true
+  hasOperations: true
+  operationsCount: 55
+  hasData: true
+  dataCollectionsCount: 1
+  hasEvents: true
+  eventsCount: 1
+  hasGlobalWebhooks: true
+  hasUdm: true
+  appUuid: f47522b5-96db-474f-bd64-eb63f1de49d3
+  authType: client-credentials
+integrationKey: whatsapp

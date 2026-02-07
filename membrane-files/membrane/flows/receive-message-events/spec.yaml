@@ -1,0 +1,201 @@
+id: 68814411f2eacefeb83c3b92
+name: Receive Message Events
+uuid: b23663c7-d664-4599-a102-ee46e429fbc6
+key: receive-message-events
+state: READY
+errors: []
+revision: 934b4b22-e673-4335-a75b-6347d490477b
+createdAt: '2025-07-23T20:20:33.480Z'
+updatedAt: '2025-12-10T15:15:47.444Z'
+isDeactivated: false
+isUniversal: true
+nodes:
+  message-created-trigger:
+    type: data-record-created-trigger
+    name: Message Created Trigger
+    config:
+      dataSource:
+        key: messages
+    outputSchema:
+      type: object
+      properties:
+        type:
+          type: string
+        record:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+            uri:
+              type: string
+              format: url
+            createdTime:
+              type: string
+              format: datetime
+            updatedTime:
+              type: string
+              format: datetime
+            deletedTime:
+              type: string
+              format: datetime
+            createdById:
+              type: string
+            updatedById:
+              type: string
+            fields:
+              type: object
+      title: Message Created Trigger
+    links:
+      - key: get-all-message-fields-by-id
+    dependencies: []
+  message-updated-trigger:
+    type: data-record-updated-trigger
+    name: Message Updated Trigger
+    config:
+      dataSource:
+        key: messages
+    outputSchema:
+      type: object
+      properties:
+        type:
+          type: string
+        record:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+            uri:
+              type: string
+              format: url
+            createdTime:
+              type: string
+              format: datetime
+            updatedTime:
+              type: string
+              format: datetime
+            deletedTime:
+              type: string
+              format: datetime
+            createdById:
+              type: string
+            updatedById:
+              type: string
+            fields:
+              type: object
+      title: Message Updated Trigger
+    links:
+      - key: get-all-message-fields-by-id
+    dependencies: []
+  get-all-message-fields-by-id:
+    type: find-data-record-by-id
+    name: Get all Message fields by Id
+    config:
+      dataSource:
+        key: messages
+      fieldMapping:
+        key: messages
+        includeRawFields: true
+      id:
+        $var: $.input.message-created-trigger.record.id
+    outputSchema:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        uri:
+          type: string
+          format: url
+        createdTime:
+          type: string
+          format: datetime
+        updatedTime:
+          type: string
+          format: datetime
+        deletedTime:
+          type: string
+          format: datetime
+        createdById:
+          type: string
+        updatedById:
+          type: string
+        fields:
+          type: object
+          properties:
+            id:
+              type: string
+              title: Id
+            content:
+              type: string
+              title: Content
+            ownerId:
+              type: string
+              title: Owner Id
+            chatId:
+              type: string
+              title: Chat Id
+            timestamp:
+              type: string
+              title: Timestamp
+            ownerName:
+              type: string
+              title: Owner Name
+        rawFields:
+          type: object
+      title: Get all Message fields by Id
+    links:
+      - key: send-message-payload-to-my-app
+    dependencies: []
+  message-deleted-trigger:
+    type: data-record-deleted-trigger
+    name: Message Deleted Trigger
+    config:
+      dataSource:
+        key: messages
+    outputSchema:
+      type: object
+      properties:
+        type:
+          type: string
+        record:
+          type: object
+          properties:
+            id:
+              type: string
+      title: Message Deleted Trigger
+    links:
+      - key: send-message-payload-to-my-app
+    dependencies: []
+  send-message-payload-to-my-app:
+    type: api-request-to-your-app
+    name: Send Message payload to my App
+    config:
+      request:
+        body:
+          externalMessageId:
+            $var: $.input.get-all-message-fields-by-id.id
+          data:
+            $var: $.input.get-all-message-fields-by-id
+          customerId:
+            $var: $.user.internalId
+        uri: /api/messages/receive
+        method: POST
+    outputSchema:
+      type: object
+      properties:
+        response:
+          type: object
+          properties:
+            status:
+              type: integer
+            data: {}
+      title: Send Message payload to my App
+    links: []
+    dependencies: []
+autoCreateInstances: true
+isCustomized: true

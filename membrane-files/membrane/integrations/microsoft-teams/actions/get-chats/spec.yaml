@@ -1,0 +1,67 @@
+id: 688144d99a588ae920681491
+name: Get Chats
+uuid: 3f3a1e85-4f90-452c-af5e-f474143f1660
+key: get-chats
+state: READY
+errors: []
+revision: ec20db25-058c-4bca-aa7b-ece87ca09ef8
+createdAt: '2025-07-23T20:23:53.281Z'
+updatedAt: '2025-08-25T18:48:44.825Z'
+isDeactivated: false
+integrationId: 6881440ff2eacefeb83c3ae1
+parentId: 688144b55c999fea55f50f91
+inputSchema:
+  type: object
+  properties:
+    cursor:
+      type: string
+type: list-data-records
+config:
+  dataSource:
+    key: chats
+  cursor:
+    $var: $.input.cursor
+  fieldMapping:
+    key: chats
+isCustomized: false
+isPublic: false
+integration:
+  id: 6881440ff2eacefeb83c3ae1
+  name: Microsoft Teams
+  uuid: 8c24eb6c-563f-40c7-843a-5281ac6e08b5
+  key: microsoft-teams
+  state: READY
+  errors: []
+  createdAt: '2025-07-23T20:20:31.019Z'
+  updatedAt: '2025-09-21T19:44:20.684Z'
+  isDeactivated: false
+  logoUri: >-
+    https://static.integration.app/connectors/microsoft-teams/logo-af77620a-4317-47b1-a365-419da992ef0b.png
+  connectorId: 6466784e60f981f3ce696907
+  connectorVersion: 2.3.6
+  oAuthCallbackUri: https://api.integration.app/oauth-callback
+  hasMissingParameters: false
+  hasDocumentation: true
+  hasOperations: true
+  operationsCount: 391
+  hasData: true
+  dataCollectionsCount: 10
+  hasEvents: true
+  eventsCount: 4
+  hasGlobalWebhooks: false
+  hasUdm: true
+  authType: oauth2
+dependencies:
+  - id: 688144b55c999fea55f50f91
+    type: action
+    dependencyType: PARENT
+  - id: 688144d99a588ae9206814ac
+    type: data-source
+    dependencyType: CONFIGURATION
+  - id: 688144d99a588ae9206814c9
+    type: field-mapping
+    dependencyType: CONFIGURATION
+  - id: 6881440ff2eacefeb83c3ae1
+    type: integration
+    dependencyType: PARENT
+integrationKey: microsoft-teams
